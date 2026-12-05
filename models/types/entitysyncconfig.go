@@ -10,7 +10,8 @@ type EntitySyncConfig struct {
 	// Inbound from external provider to FlexPrice
 	Inbound *bool `json:"inbound,omitzero"`
 	// Outbound from FlexPrice to external provider
-	Outbound *bool `json:"outbound,omitzero"`
+	Outbound        *bool            `json:"outbound,omitzero"`
+	OutboundOptions *OutboundOptions `json:"outbound_options,omitzero"`
 }
 
 func (e EntitySyncConfig) MarshalJSON() ([]byte, error) {
@@ -36,4 +37,11 @@ func (e *EntitySyncConfig) GetOutbound() *bool {
 		return nil
 	}
 	return e.Outbound
+}
+
+func (e *EntitySyncConfig) GetOutboundOptions() *OutboundOptions {
+	if e == nil {
+		return nil
+	}
+	return e.OutboundOptions
 }

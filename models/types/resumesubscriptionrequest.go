@@ -6,12 +6,11 @@ import (
 	"github.com/flexprice/go-sdk/v2/internal/utils"
 )
 
-// ResumeSubscriptionRequest - Resumes a paused subscription now. The billing anchor is kept, so the first period runs from the resume time to the next billing date.
+// ResumeSubscriptionRequest - Resumes a paused subscription now. No invoice is raised: the period's invoice carries on and is billed at the period end.
 type ResumeSubscriptionRequest struct {
 	// Metadata merged into the pause
 	// @Example {"resumed_by": "admin"}
-	Metadata          map[string]string  `json:"metadata,omitzero"`
-	ProrationBehavior *ProrationBehavior `json:"proration_behavior,omitzero"`
+	Metadata map[string]string `json:"metadata,omitzero"`
 }
 
 func (r ResumeSubscriptionRequest) MarshalJSON() ([]byte, error) {
@@ -30,11 +29,4 @@ func (r *ResumeSubscriptionRequest) GetMetadata() map[string]string {
 		return nil
 	}
 	return r.Metadata
-}
-
-func (r *ResumeSubscriptionRequest) GetProrationBehavior() *ProrationBehavior {
-	if r == nil {
-		return nil
-	}
-	return r.ProrationBehavior
 }

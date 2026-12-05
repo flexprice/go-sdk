@@ -10,8 +10,10 @@ import (
 type GetDetailedCostAnalyticsResponse struct {
 	// Cost analytics array (flattened from nested structure)
 	CostAnalytics []CostAnalyticItem `json:"cost_analytics,omitzero"`
-	Currency      *string            `json:"currency,omitzero"`
-	EndTime       *time.Time         `json:"end_time,omitzero"`
+	// CostUnavailableReason is set when cost could not be calculated; cost, margin and ROI are then zero.
+	CostUnavailableReason *string    `json:"cost_unavailable_reason,omitzero"`
+	Currency              *string    `json:"currency,omitzero"`
+	EndTime               *time.Time `json:"end_time,omitzero"`
 	// Revenue - Cost
 	Margin *string `json:"margin,omitzero"`
 	// (Margin / Revenue) * 100
@@ -42,6 +44,13 @@ func (g *GetDetailedCostAnalyticsResponse) GetCostAnalytics() []CostAnalyticItem
 		return nil
 	}
 	return g.CostAnalytics
+}
+
+func (g *GetDetailedCostAnalyticsResponse) GetCostUnavailableReason() *string {
+	if g == nil {
+		return nil
+	}
+	return g.CostUnavailableReason
 }
 
 func (g *GetDetailedCostAnalyticsResponse) GetCurrency() *string {

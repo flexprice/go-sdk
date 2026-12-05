@@ -75,7 +75,7 @@ func main() {
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
 | errors.ErrorResponse | 400                  | application/json     |
-| errors.ErrorResponse | 500                  | application/json     |
+| errors.ErrorResponse | 500, 503             | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## GetUsageAnalytics
@@ -190,7 +190,7 @@ func main() {
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
 | errors.ErrorResponse | 400                  | application/json     |
-| errors.ErrorResponse | 500                  | application/json     |
+| errors.ErrorResponse | 500, 503             | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## DeleteEvents

@@ -6,12 +6,16 @@ import (
 	"github.com/flexprice/go-sdk/v2/internal/utils"
 )
 
-// PauseSubscriptionRequest - Pauses an active subscription now. Usage and arrear fixed charges up to the pause are billed on a closing invoice.
+// PauseSubscriptionRequest - Pauses an active subscription now. No invoice is raised: the period keeps its one invoice, billed at the period end or at the cancellation. Usage is billed for the time the subscription was active, and fixed charges for the paused days follow proration_behavior.
 type PauseSubscriptionRequest struct {
 	// Metadata stored on the pause
 	// @Example {"requested_by": "customer", "channel": "support_ticket"}
-	Metadata          map[string]string  `json:"metadata,omitzero"`
-	ProrationBehavior *ProrationBehavior `json:"proration_behavior,omitzero"`
+	Metadata map[string]string `json:"metadata,omitzero"`
+	// PauseGracePeriodDays cancels the subscription if it is not resumed within these days.
+	// @Description Must not go past the current period end. When omitted, the pause_grace_period_days of the subscription_config setting is used, capped at the period end, and without it the subscription is cancelled at the current period end if it is still paused.
+	// @Example 15
+	PauseGracePeriodDays *int64             `json:"pause_grace_period_days,omitzero"`
+	ProrationBehavior    *ProrationBehavior `json:"proration_behavior,omitzero"`
 	// Reason for pausing the subscription
 	// @Description Optional reason for the pause. Maximum 255 characters
 	// @Example "Customer requested temporary suspension"
@@ -34,6 +38,13 @@ func (p *PauseSubscriptionRequest) GetMetadata() map[string]string {
 		return nil
 	}
 	return p.Metadata
+}
+
+func (p *PauseSubscriptionRequest) GetPauseGracePeriodDays() *int64 {
+	if p == nil {
+		return nil
+	}
+	return p.PauseGracePeriodDays
 }
 
 func (p *PauseSubscriptionRequest) GetProrationBehavior() *ProrationBehavior {

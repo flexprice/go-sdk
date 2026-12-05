@@ -6810,7 +6810,7 @@ func (s *Subscriptions) PreviewSubscriptionModify(ctx context.Context, id string
 }
 
 // PauseSubscription - Pause subscription
-// Use when a customer stops temporarily. Pauses an active subscription now: usage and arrear fixed charges up to the pause are billed on a closing invoice, and every paused period after it gets a $0 skipped invoice.
+// Use when a customer stops temporarily. Pauses an active subscription now without raising an invoice.
 func (s *Subscriptions) PauseSubscription(ctx context.Context, id string, body types.PauseSubscriptionRequest, opts ...dtos.Option) (*dtos.PauseSubscriptionResponse, error) {
 	request := dtos.PauseSubscriptionRequest{
 		ID:   id,
@@ -7080,7 +7080,7 @@ func (s *Subscriptions) PauseSubscription(ctx context.Context, id string, body t
 }
 
 // ResumeSubscription - Resume subscription
-// Use when a paused customer comes back. Resumes a paused subscription now on its existing billing anchor: the first period runs from the resume to the next billing date and its advance charges are invoiced at once.
+// Use when a paused customer comes back. Resumes a paused subscription now without raising an invoice: its scheduled cancellation is removed and the period's invoice is billed at the period end.
 func (s *Subscriptions) ResumeSubscription(ctx context.Context, id string, body types.ResumeSubscriptionRequest, opts ...dtos.Option) (*dtos.ResumeSubscriptionResponse, error) {
 	request := dtos.ResumeSubscriptionRequest{
 		ID:   id,

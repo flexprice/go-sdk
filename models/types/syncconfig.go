@@ -8,6 +8,7 @@ import (
 
 type SyncConfig struct {
 	AwsMarketplace      *AWSMarketplaceSyncConfig `json:"aws_marketplace,omitzero"`
+	CreditNote          *EntitySyncConfig         `json:"credit_note,omitzero"`
 	Customer            *EntitySyncConfig         `json:"customer,omitzero"`
 	Deal                *EntitySyncConfig         `json:"deal,omitzero"`
 	Invoice             *EntitySyncConfig         `json:"invoice,omitzero"`
@@ -36,6 +37,13 @@ func (s *SyncConfig) GetAwsMarketplace() *AWSMarketplaceSyncConfig {
 		return nil
 	}
 	return s.AwsMarketplace
+}
+
+func (s *SyncConfig) GetCreditNote() *EntitySyncConfig {
+	if s == nil {
+		return nil
+	}
+	return s.CreditNote
 }
 
 func (s *SyncConfig) GetCustomer() *EntitySyncConfig {

@@ -24,8 +24,11 @@ type SubscriptionPauseResponse struct {
 	PauseEnd  *time.Time `json:"pause_end,omitzero"`
 	PauseMode *PauseMode `json:"pause_mode,omitzero"`
 	// PauseStart is when the pause actually started
-	PauseStart  *time.Time   `json:"pause_start,omitzero"`
-	PauseStatus *PauseStatus `json:"pause_status,omitzero"`
+	PauseStart        *time.Time         `json:"pause_start,omitzero"`
+	PauseStatus       *PauseStatus       `json:"pause_status,omitzero"`
+	ProrationBehavior *ProrationBehavior `json:"proration_behavior,omitzero"`
+	// ProrationCreditApplied is set once this pause's paused share of advance fixed charges is credited.
+	ProrationCreditApplied *bool `json:"proration_credit_applied,omitzero"`
 	// Reason is the reason for pausing
 	Reason     *string     `json:"reason,omitzero"`
 	ResumeMode *ResumeMode `json:"resume_mode,omitzero"`
@@ -125,6 +128,20 @@ func (s *SubscriptionPauseResponse) GetPauseStatus() *PauseStatus {
 		return nil
 	}
 	return s.PauseStatus
+}
+
+func (s *SubscriptionPauseResponse) GetProrationBehavior() *ProrationBehavior {
+	if s == nil {
+		return nil
+	}
+	return s.ProrationBehavior
+}
+
+func (s *SubscriptionPauseResponse) GetProrationCreditApplied() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.ProrationCreditApplied
 }
 
 func (s *SubscriptionPauseResponse) GetReason() *string {
