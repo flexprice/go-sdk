@@ -2,11 +2,6 @@
 
 package types
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type DataType string
 
 const (
@@ -19,22 +14,14 @@ const (
 func (e DataType) ToPointer() *DataType {
 	return &e
 }
-func (e *DataType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DataType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "string", "number", "date", "array":
+			return true
+		}
 	}
-	switch v {
-	case "string":
-		fallthrough
-	case "number":
-		fallthrough
-	case "date":
-		fallthrough
-	case "array":
-		*e = DataType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for DataType: %v", v)
-	}
+	return false
 }

@@ -67,9 +67,10 @@ func (e *Scope) UnmarshalJSON(data []byte) error {
 type GetTaxRatesStatus string
 
 const (
-	GetTaxRatesStatusPublished GetTaxRatesStatus = "published"
-	GetTaxRatesStatusDeleted   GetTaxRatesStatus = "deleted"
-	GetTaxRatesStatusArchived  GetTaxRatesStatus = "archived"
+	GetTaxRatesStatusPublished  GetTaxRatesStatus = "published"
+	GetTaxRatesStatusDeleted    GetTaxRatesStatus = "deleted"
+	GetTaxRatesStatusArchived   GetTaxRatesStatus = "archived"
+	GetTaxRatesStatusSuppressed GetTaxRatesStatus = "suppressed"
 )
 
 func (e GetTaxRatesStatus) ToPointer() *GetTaxRatesStatus {
@@ -86,6 +87,8 @@ func (e *GetTaxRatesStatus) UnmarshalJSON(data []byte) error {
 	case "deleted":
 		fallthrough
 	case "archived":
+		fallthrough
+	case "suppressed":
 		*e = GetTaxRatesStatus(v)
 		return nil
 	default:

@@ -13,6 +13,9 @@ const (
 	ScheduledTaskEntityTypeCreditUsage    ScheduledTaskEntityType = "credit_usage"
 	ScheduledTaskEntityTypeUsageAnalytics ScheduledTaskEntityType = "usage_analytics"
 	ScheduledTaskEntityTypeRevenueFacts   ScheduledTaskEntityType = "revenue_facts"
+	ScheduledTaskEntityTypeReport         ScheduledTaskEntityType = "report"
+	ScheduledTaskEntityTypeAnalyticsView  ScheduledTaskEntityType = "analytics_view"
+	ScheduledTaskEntityTypeCustomers      ScheduledTaskEntityType = "customers"
 )
 
 func (e ScheduledTaskEntityType) ToPointer() *ScheduledTaskEntityType {
@@ -23,7 +26,7 @@ func (e ScheduledTaskEntityType) ToPointer() *ScheduledTaskEntityType {
 func (e *ScheduledTaskEntityType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "events", "invoice", "credit_topups", "wallet_debits", "wallet_ledger", "credit_usage", "usage_analytics", "revenue_facts":
+		case "events", "invoice", "credit_topups", "wallet_debits", "wallet_ledger", "credit_usage", "usage_analytics", "revenue_facts", "report", "analytics_view", "customers":
 			return true
 		}
 	}

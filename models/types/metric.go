@@ -5,19 +5,26 @@ package types
 type Metric string
 
 const (
-	MetricUsageQuantity     Metric = "usage_quantity"
-	MetricEventCount        Metric = "event_count"
-	MetricEventsVolume      Metric = "events_volume"
-	MetricInvoiceTotal      Metric = "invoice_total"
-	MetricTotalReceivables  Metric = "total_receivables"
-	MetricReceivablesAging  Metric = "receivables_aging"
-	MetricDaysToPay         Metric = "days_to_pay"
-	MetricArpu              Metric = "arpu"
-	MetricArpuPaid          Metric = "arpu_paid"
-	MetricCreditConsumption Metric = "credit_consumption"
-	MetricCreditTopups      Metric = "credit_topups"
-	MetricNetBilling        Metric = "net_billing"
-	MetricActiveCustomers   Metric = "active_customers"
+	MetricUsageQuantity          Metric = "usage_quantity"
+	MetricEventCount             Metric = "event_count"
+	MetricEventsVolume           Metric = "events_volume"
+	MetricInvoiceTotal           Metric = "invoice_total"
+	MetricTotalReceivables       Metric = "total_receivables"
+	MetricReceivablesAging       Metric = "receivables_aging"
+	MetricDaysToPay              Metric = "days_to_pay"
+	MetricArpu                   Metric = "arpu"
+	MetricArpuPaid               Metric = "arpu_paid"
+	MetricCreditConsumption      Metric = "credit_consumption"
+	MetricCreditTopups           Metric = "credit_topups"
+	MetricNetBilling             Metric = "net_billing"
+	MetricActiveCustomers        Metric = "active_customers"
+	MetricCheckoutSessions       Metric = "checkout_sessions"
+	MetricCheckoutConversionRate Metric = "checkout_conversion_rate"
+	MetricPayments               Metric = "payments"
+	MetricPaymentVolume          Metric = "payment_volume"
+	MetricPaymentsCollected      Metric = "payments_collected"
+	MetricPaymentFailures        Metric = "payment_failures"
+	MetricRefunds                Metric = "refunds"
 )
 
 func (e Metric) ToPointer() *Metric {
@@ -28,7 +35,7 @@ func (e Metric) ToPointer() *Metric {
 func (e *Metric) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "usage_quantity", "event_count", "events_volume", "invoice_total", "total_receivables", "receivables_aging", "days_to_pay", "arpu", "arpu_paid", "credit_consumption", "credit_topups", "net_billing", "active_customers":
+		case "usage_quantity", "event_count", "events_volume", "invoice_total", "total_receivables", "receivables_aging", "days_to_pay", "arpu", "arpu_paid", "credit_consumption", "credit_topups", "net_billing", "active_customers", "checkout_sessions", "checkout_conversion_rate", "payments", "payment_volume", "payments_collected", "payment_failures", "refunds":
 			return true
 		}
 	}

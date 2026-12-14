@@ -4,24 +4,24 @@ package types
 
 import (
 	"github.com/flexprice/go-sdk/v2/internal/utils"
-	"time"
 )
 
 type RollforwardRequest struct {
 	// defaults to [deferred_revenue]
-	Accounts    []LedgerAccountKey     `json:"accounts,omitzero"`
-	ContractIds []string               `json:"contract_ids,omitzero"`
-	Currency    string                 `json:"currency"`
+	Accounts    []LedgerAccountKey `json:"accounts,omitzero"`
+	ContractIds []string           `json:"contract_ids,omitzero"`
+	// defaults to the currency with the most entries
+	Currency    *string                `json:"currency,omitzero"`
 	CustomerIds []string               `json:"customer_ids,omitzero"`
 	GroupBy     []RevenueReportGroupBy `json:"group_by,omitzero"`
 	// item rows per page; totals are never paged
 	Limit  *int64 `json:"limit,omitzero"`
 	Offset *int64 `json:"offset,omitzero"`
 	// YYYY-MM, an ended month; defaults to period_start
-	PeriodEnd *time.Time `json:"period_end,omitzero"`
+	PeriodEnd *string `json:"period_end,omitzero"`
 	// YYYY-MM
-	PeriodStart time.Time `json:"period_start"`
-	PobIds      []string  `json:"pob_ids,omitzero"`
+	PeriodStart string   `json:"period_start"`
+	PobIds      []string `json:"pob_ids,omitzero"`
 	// only entries posted at or before it: the books as they were then
 	PostedBy *string `json:"posted_by,omitzero"`
 }
@@ -31,7 +31,7 @@ func (r RollforwardRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RollforwardRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &r, "", false, []string{"currency", "period_start"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &r, "", false, []string{"period_start"}); err != nil {
 		return err
 	}
 	return nil
@@ -51,9 +51,9 @@ func (r *RollforwardRequest) GetContractIds() []string {
 	return r.ContractIds
 }
 
-func (r *RollforwardRequest) GetCurrency() string {
+func (r *RollforwardRequest) GetCurrency() *string {
 	if r == nil {
-		return ""
+		return nil
 	}
 	return r.Currency
 }
@@ -86,16 +86,16 @@ func (r *RollforwardRequest) GetOffset() *int64 {
 	return r.Offset
 }
 
-func (r *RollforwardRequest) GetPeriodEnd() *time.Time {
+func (r *RollforwardRequest) GetPeriodEnd() *string {
 	if r == nil {
 		return nil
 	}
 	return r.PeriodEnd
 }
 
-func (r *RollforwardRequest) GetPeriodStart() time.Time {
+func (r *RollforwardRequest) GetPeriodStart() string {
 	if r == nil {
-		return time.Time{}
+		return ""
 	}
 	return r.PeriodStart
 }

@@ -7,8 +7,7 @@ import (
 )
 
 type DeleteEventsResponse struct {
-	DeletedEvents         *int64 `json:"deleted_events,omitzero"`
-	DeletedMeterUsageRows *int64 `json:"deleted_meter_usage_rows,omitzero"`
+	RequestID *string `json:"request_id,omitzero"`
 }
 
 func (d DeleteEventsResponse) MarshalJSON() ([]byte, error) {
@@ -22,16 +21,9 @@ func (d *DeleteEventsResponse) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (d *DeleteEventsResponse) GetDeletedEvents() *int64 {
+func (d *DeleteEventsResponse) GetRequestID() *string {
 	if d == nil {
 		return nil
 	}
-	return d.DeletedEvents
-}
-
-func (d *DeleteEventsResponse) GetDeletedMeterUsageRows() *int64 {
-	if d == nil {
-		return nil
-	}
-	return d.DeletedMeterUsageRows
+	return d.RequestID
 }

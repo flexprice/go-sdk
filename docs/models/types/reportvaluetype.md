@@ -16,8 +16,9 @@ custom := types.ReportValueType("custom_value")
 
 ## Values
 
-| Name                   | Value                  |
-| ---------------------- | ---------------------- |
-| `ReportValueTypeMoney` | money                  |
-| `ReportValueTypeCount` | count                  |
-| `ReportValueTypeDays`  | days                   |
+| Name                     | Value                    |
+| ------------------------ | ------------------------ |
+| `ReportValueTypeMoney`   | money                    |
+| `ReportValueTypeCount`   | count                    |
+| `ReportValueTypeDays`    | days                     |
+| `ReportValueTypePercent` | percent                  |

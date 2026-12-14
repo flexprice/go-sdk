@@ -4,14 +4,14 @@ package types
 
 import (
 	"github.com/flexprice/go-sdk/v2/internal/utils"
-	"time"
 )
 
 type WaterfallRequest struct {
 	// report date: pending and scheduled split here; defaults to now
 	AsOf        *string  `json:"as_of,omitzero"`
 	ContractIds []string `json:"contract_ids,omitzero"`
-	Currency    string   `json:"currency"`
+	// defaults to the currency with the most entries
+	Currency    *string  `json:"currency,omitzero"`
 	CustomerIds []string `json:"customer_ids,omitzero"`
 	// month-end deferred and unbilled balances
 	Details *bool                 `json:"details,omitzero"`
@@ -20,10 +20,12 @@ type WaterfallRequest struct {
 	Limit  *int64 `json:"limit,omitzero"`
 	Offset *int64 `json:"offset,omitzero"`
 	// YYYY-MM, at most 36 months from period_start
-	PeriodEnd time.Time `json:"period_end"`
+	PeriodEnd string `json:"period_end"`
 	// YYYY-MM
-	PeriodStart time.Time `json:"period_start"`
-	PobIds      []string  `json:"pob_ids,omitzero"`
+	PeriodStart string   `json:"period_start"`
+	PobIds      []string `json:"pob_ids,omitzero"`
+	// SubscriptionIDs keeps what the subscriptions' invoices and credit notes posted; contract revenue is not by subscription.
+	SubscriptionIds []string `json:"subscription_ids,omitzero"`
 }
 
 func (w WaterfallRequest) MarshalJSON() ([]byte, error) {
@@ -31,7 +33,7 @@ func (w WaterfallRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (w *WaterfallRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &w, "", false, []string{"currency", "period_end", "period_start"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &w, "", false, []string{"period_end", "period_start"}); err != nil {
 		return err
 	}
 	return nil
@@ -51,9 +53,9 @@ func (w *WaterfallRequest) GetContractIds() []string {
 	return w.ContractIds
 }
 
-func (w *WaterfallRequest) GetCurrency() string {
+func (w *WaterfallRequest) GetCurrency() *string {
 	if w == nil {
-		return ""
+		return nil
 	}
 	return w.Currency
 }
@@ -93,16 +95,16 @@ func (w *WaterfallRequest) GetOffset() *int64 {
 	return w.Offset
 }
 
-func (w *WaterfallRequest) GetPeriodEnd() time.Time {
+func (w *WaterfallRequest) GetPeriodEnd() string {
 	if w == nil {
-		return time.Time{}
+		return ""
 	}
 	return w.PeriodEnd
 }
 
-func (w *WaterfallRequest) GetPeriodStart() time.Time {
+func (w *WaterfallRequest) GetPeriodStart() string {
 	if w == nil {
-		return time.Time{}
+		return ""
 	}
 	return w.PeriodStart
 }
@@ -112,4 +114,11 @@ func (w *WaterfallRequest) GetPobIds() []string {
 		return nil
 	}
 	return w.PobIds
+}
+
+func (w *WaterfallRequest) GetSubscriptionIds() []string {
+	if w == nil {
+		return nil
+	}
+	return w.SubscriptionIds
 }

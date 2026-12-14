@@ -92,6 +92,7 @@ type Flexprice struct {
 	Products               *Products
 	Rbac                   *Rbac
 	Refunds                *Refunds
+	RevenueRecognition     *RevenueRecognition
 	RevenueReports         *RevenueReports
 	ScheduledTasks         *ScheduledTasks
 	Secrets                *Secrets
@@ -181,10 +182,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Flexprice {
 	sdk := &Flexprice{
-		SDKVersion: "2.1.56",
+		SDKVersion: "2.1.57",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 2.1.56 2.948.4 1.0 github.com/flexprice/go-sdk/v2",
-			SDKVersion:        "2.1.56",
+			UserAgent:         "speakeasy-sdk/go 2.1.57 2.948.4 1.0 github.com/flexprice/go-sdk/v2",
+			SDKVersion:        "2.1.57",
 			GenVersion:        "2.948.4",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
@@ -237,6 +238,7 @@ func New(opts ...SDKOption) *Flexprice {
 	sdk.Products = newProducts(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Rbac = newRbac(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Refunds = newRefunds(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.RevenueRecognition = newRevenueRecognition(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.RevenueReports = newRevenueReports(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ScheduledTasks = newScheduledTasks(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Secrets = newSecrets(sdk, sdk.sdkConfiguration, sdk.hooks)

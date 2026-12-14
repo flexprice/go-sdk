@@ -13,8 +13,9 @@ value := dtos.GetTaxRatesStatusPublished
 
 ## Values
 
-| Name                         | Value                        |
-| ---------------------------- | ---------------------------- |
-| `GetTaxRatesStatusPublished` | published                    |
-| `GetTaxRatesStatusDeleted`   | deleted                      |
-| `GetTaxRatesStatusArchived`  | archived                     |
+| Name                          | Value                         |
+| ----------------------------- | ----------------------------- |
+| `GetTaxRatesStatusPublished`  | published                     |
+| `GetTaxRatesStatusDeleted`    | deleted                       |
+| `GetTaxRatesStatusArchived`   | archived                      |
+| `GetTaxRatesStatusSuppressed` | suppressed                    |

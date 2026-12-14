@@ -16,8 +16,9 @@ custom := types.Status("custom_value")
 
 ## Values
 
-| Name              | Value             |
-| ----------------- | ----------------- |
-| `StatusPublished` | published         |
-| `StatusDeleted`   | deleted           |
-| `StatusArchived`  | archived          |
+| Name               | Value              |
+| ------------------ | ------------------ |
+| `StatusPublished`  | published          |
+| `StatusDeleted`    | deleted            |
+| `StatusArchived`   | archived           |
+| `StatusSuppressed` | suppressed         |

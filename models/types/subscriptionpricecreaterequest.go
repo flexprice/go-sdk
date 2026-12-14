@@ -24,6 +24,7 @@ type SubscriptionPriceCreateRequest struct {
 	MinQuantity        *int64                  `json:"min_quantity,omitzero"`
 	PriceUnitConfig    *PriceUnitConfig        `json:"price_unit_config,omitzero"`
 	PriceUnitType      PriceUnitType           `json:"price_unit_type"`
+	ProductID          *string                 `json:"product_id,omitzero"`
 	StartDate          *time.Time              `json:"start_date,omitzero"`
 	TierMode           *BillingTier            `json:"tier_mode,omitzero"`
 	Tiers              []CreatePriceTier       `json:"tiers,omitzero"`
@@ -153,6 +154,13 @@ func (s *SubscriptionPriceCreateRequest) GetPriceUnitType() PriceUnitType {
 		return PriceUnitType("")
 	}
 	return s.PriceUnitType
+}
+
+func (s *SubscriptionPriceCreateRequest) GetProductID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ProductID
 }
 
 func (s *SubscriptionPriceCreateRequest) GetStartDate() *time.Time {

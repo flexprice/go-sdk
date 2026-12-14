@@ -23,3 +23,4 @@ custom := types.ReportCategory("custom_value")
 | `ReportCategoryCustomers`   | customers                   |
 | `ReportCategoryCredits`     | credits                     |
 | `ReportCategoryUsage`       | usage                       |
+| `ReportCategoryPayments`    | payments                    |

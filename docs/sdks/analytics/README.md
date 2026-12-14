@@ -42,7 +42,7 @@ func main() {
     res, err := s.Analytics.QueryAnalytics(ctx, types.AnalyticsQueryRequest{
         Definition: types.AnalyticsViewDefinition{
             Metrics: []types.Metric{
-                types.MetricEventCount,
+                types.MetricEventsVolume,
             },
             Shape: types.ShapeScalar,
         },
@@ -323,7 +323,7 @@ func main() {
     res, err := s.Analytics.CreateAnalyticsView(ctx, types.CreateViewRequest{
         Definition: types.AnalyticsViewDefinition{
             Metrics: []types.Metric{
-                types.MetricCreditTopups,
+                types.MetricPayments,
             },
             Shape: types.ShapeScalar,
         },

@@ -13,8 +13,9 @@ value := dtos.ListTasksStatusPublished
 
 ## Values
 
-| Name                       | Value                      |
-| -------------------------- | -------------------------- |
-| `ListTasksStatusPublished` | published                  |
-| `ListTasksStatusDeleted`   | deleted                    |
-| `ListTasksStatusArchived`  | archived                   |
+| Name                        | Value                       |
+| --------------------------- | --------------------------- |
+| `ListTasksStatusPublished`  | published                   |
+| `ListTasksStatusDeleted`    | deleted                     |
+| `ListTasksStatusArchived`   | archived                    |
+| `ListTasksStatusSuppressed` | suppressed                  |

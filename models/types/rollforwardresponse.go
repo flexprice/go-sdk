@@ -7,6 +7,10 @@ import (
 )
 
 type RollforwardResponse struct {
+	// every currency with entries, most entries first
+	Currencies []string `json:"currencies,omitzero"`
+	// the currency reported
+	Currency *string `json:"currency,omitzero"`
 	// per period, account and group; empty without group_by
 	Items      []RollforwardRow    `json:"items,omitzero"`
 	Pagination *PaginationResponse `json:"pagination,omitzero"`
@@ -23,6 +27,20 @@ func (r *RollforwardResponse) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (r *RollforwardResponse) GetCurrencies() []string {
+	if r == nil {
+		return nil
+	}
+	return r.Currencies
+}
+
+func (r *RollforwardResponse) GetCurrency() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Currency
 }
 
 func (r *RollforwardResponse) GetItems() []RollforwardRow {

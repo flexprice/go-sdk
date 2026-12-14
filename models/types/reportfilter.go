@@ -8,17 +8,17 @@ import (
 	"github.com/flexprice/go-sdk/v2/internal/utils"
 )
 
-type Op string
+type ReportFilterOp string
 
 const (
-	OpEq Op = "eq"
-	OpIn Op = "in"
+	ReportFilterOpEq ReportFilterOp = "eq"
+	ReportFilterOpIn ReportFilterOp = "in"
 )
 
-func (e Op) ToPointer() *Op {
+func (e ReportFilterOp) ToPointer() *ReportFilterOp {
 	return &e
 }
-func (e *Op) UnmarshalJSON(data []byte) error {
+func (e *ReportFilterOp) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -27,17 +27,17 @@ func (e *Op) UnmarshalJSON(data []byte) error {
 	case "eq":
 		fallthrough
 	case "in":
-		*e = Op(v)
+		*e = ReportFilterOp(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for Op: %v", v)
+		return fmt.Errorf("invalid value for ReportFilterOp: %v", v)
 	}
 }
 
 type ReportFilter struct {
-	Field *string  `json:"field,omitzero"`
-	Op    *Op      `json:"op,omitzero"`
-	Value []string `json:"value,omitzero"`
+	Field *string         `json:"field,omitzero"`
+	Op    *ReportFilterOp `json:"op,omitzero"`
+	Value []string        `json:"value,omitzero"`
 }
 
 func (r ReportFilter) MarshalJSON() ([]byte, error) {
@@ -58,7 +58,7 @@ func (r *ReportFilter) GetField() *string {
 	return r.Field
 }
 
-func (r *ReportFilter) GetOp() *Op {
+func (r *ReportFilter) GetOp() *ReportFilterOp {
 	if r == nil {
 		return nil
 	}

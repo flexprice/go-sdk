@@ -3,9 +3,65 @@
 package dtos
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/flexprice/go-sdk/v2/internal/utils"
 	"github.com/flexprice/go-sdk/v2/models/types"
 )
+
+// Origin - Only exports created from this origin
+type Origin string
+
+const (
+	OriginConsole       Origin = "console"
+	OriginCustomersPage Origin = "customers_page"
+)
+
+func (e Origin) ToPointer() *Origin {
+	return &e
+}
+func (e *Origin) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "console":
+		fallthrough
+	case "customers_page":
+		*e = Origin(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for Origin: %v", v)
+	}
+}
+
+// ExcludeOrigin - Hide exports created from this origin
+type ExcludeOrigin string
+
+const (
+	ExcludeOriginConsole       ExcludeOrigin = "console"
+	ExcludeOriginCustomersPage ExcludeOrigin = "customers_page"
+)
+
+func (e ExcludeOrigin) ToPointer() *ExcludeOrigin {
+	return &e
+}
+func (e *ExcludeOrigin) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "console":
+		fallthrough
+	case "customers_page":
+		*e = ExcludeOrigin(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for ExcludeOrigin: %v", v)
+	}
+}
 
 type ListScheduledTasksRequest struct {
 	// Limit
@@ -20,6 +76,10 @@ type ListScheduledTasksRequest struct {
 	Interval *string `queryParam:"style=form,explode=true,name=interval"`
 	// Filter by enabled status
 	Enabled *bool `queryParam:"style=form,explode=true,name=enabled"`
+	// Only exports created from this origin
+	Origin *Origin `queryParam:"style=form,explode=true,name=origin"`
+	// Hide exports created from this origin
+	ExcludeOrigin *ExcludeOrigin `queryParam:"style=form,explode=true,name=exclude_origin"`
 }
 
 func (l ListScheduledTasksRequest) MarshalJSON() ([]byte, error) {
@@ -73,6 +133,20 @@ func (l *ListScheduledTasksRequest) GetEnabled() *bool {
 		return nil
 	}
 	return l.Enabled
+}
+
+func (l *ListScheduledTasksRequest) GetOrigin() *Origin {
+	if l == nil {
+		return nil
+	}
+	return l.Origin
+}
+
+func (l *ListScheduledTasksRequest) GetExcludeOrigin() *ExcludeOrigin {
+	if l == nil {
+		return nil
+	}
+	return l.ExcludeOrigin
 }
 
 type ListScheduledTasksResponse struct {

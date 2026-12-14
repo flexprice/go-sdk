@@ -6,7 +6,9 @@
 
 * [UpdateCustomer](#updatecustomer) - Update customer
 * [CreateCustomer](#createcustomer) - Create customer
+* [ListCustomerDeletionRequests](#listcustomerdeletionrequests) - List customer deletion requests
 * [GetCustomerByExternalID](#getcustomerbyexternalid) - Get customer by external ID
+* [GetCustomerDeletionRequestByExternalID](#getcustomerdeletionrequestbyexternalid) - Get customer deletion request by external ID
 * [GetCustomerEntitlementsByExternalID](#getcustomerentitlementsbyexternalid) - Get customer entitlements by external ID
 * [GetSubscriptionsForCustomer](#getsubscriptionsforcustomer) - Get subscriptions for customer by external ID
 * [CreateCustomerPortalSession](#createcustomerportalsession) - Create customer portal session
@@ -14,6 +16,9 @@
 * [GetCustomerUsageSummary](#getcustomerusagesummary) - Get customer usage summary
 * [GetCustomer](#getcustomer) - Get customer
 * [DeleteCustomer](#deletecustomer) - Delete customer
+* [ChangeCustomerBillingEntity](#changecustomerbillingentity) - Change customer billing entity
+* [GetCustomerDeletionRequest](#getcustomerdeletionrequest) - Get customer deletion request
+* [CreateCustomerDeletionRequest](#createcustomerdeletionrequest) - Create customer deletion request
 * [GetCustomerEntitlements](#getcustomerentitlements) - Get customer entitlements
 * [GetCustomerUpcomingGrants](#getcustomerupcominggrants) - Get upcoming credit grant applications
 * [ListCustomerPaymentIntegrations](#listcustomerpaymentintegrations) - List customer payment integrations
@@ -132,6 +137,60 @@ func main() {
 | errors.ErrorResponse | 500                  | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
+## ListCustomerDeletionRequests
+
+Use when reviewing deletion requests across customers, including suppressed customers. Requires Super Admin access; service-account credentials are rejected. Lists the current environment only.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listCustomerDeletionRequests" method="get" path="/customers/deletion-requests" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"github.com/flexprice/go-sdk/v2/models/dtos"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Customers.ListCustomerDeletionRequests(ctx, dtos.ListCustomerDeletionRequestsRequest{})
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ListCustomerDeletionRequestsResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
+| `request`                                                                                            | [dtos.ListCustomerDeletionRequestsRequest](../../models/dtos/listcustomerdeletionrequestsrequest.md) | :heavy_check_mark:                                                                                   | The request object to use for the request.                                                           |
+| `opts`                                                                                               | [][dtos.Option](../../models/dtos/option.md)                                                         | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
+
+### Response
+
+**[*dtos.ListCustomerDeletionRequestsResponse](../../models/dtos/listcustomerdeletionrequestsresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400                  | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
 ## GetCustomerByExternalID
 
 Use when resolving a customer by your app's id (e.g. from your user table). Ideal for integrations that key by external id.
@@ -176,6 +235,59 @@ func main() {
 ### Response
 
 **[*dtos.GetCustomerByExternalIDResponse](../../models/dtos/getcustomerbyexternalidresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400, 404             | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## GetCustomerDeletionRequestByExternalID
+
+Use when checking the open deletion request of a customer by your own customer id. Requires Super Admin access; service-account credentials are rejected.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getCustomerDeletionRequestByExternalID" method="get" path="/customers/external/{external_id}/deletion-request" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Customers.GetCustomerDeletionRequestByExternalID(ctx, "<id>")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.CustomerDeletionRequestResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                             | Type                                                  | Required                                              | Description                                           |
+| ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| `ctx`                                                 | [context.Context](https://pkg.go.dev/context#Context) | :heavy_check_mark:                                    | The context to use for the request.                   |
+| `externalID`                                          | `string`                                              | :heavy_check_mark:                                    | Customer external ID                                  |
+| `opts`                                                | [][dtos.Option](../../models/dtos/option.md)          | :heavy_minus_sign:                                    | The options for this request.                         |
+
+### Response
+
+**[*dtos.GetCustomerDeletionRequestByExternalIDResponse](../../models/dtos/getcustomerdeletionrequestbyexternalidresponse.md), error**
 
 ### Errors
 
@@ -557,6 +669,170 @@ func main() {
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
 | errors.ErrorResponse | 400                  | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## ChangeCustomerBillingEntity
+
+Use when a customer was created under the wrong billing entity. Moves the customer, its grouped-invoicing children and their draft invoices to the given entity; finalized, voided and skipped invoices keep their entity. A customer billed through a parent is rejected; move the parent instead. Requires billing entities to be enabled.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="changeCustomerBillingEntity" method="post" path="/customers/{id}/billing-entity" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"github.com/flexprice/go-sdk/v2/models/types"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Customers.ChangeCustomerBillingEntity(ctx, "<id>", types.ChangeCustomerBillingEntityRequest{
+        BillingEntityID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ChangeCustomerBillingEntityResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
+| `id`                                                                                                 | `string`                                                                                             | :heavy_check_mark:                                                                                   | Customer ID                                                                                          |
+| `body`                                                                                               | [types.ChangeCustomerBillingEntityRequest](../../models/types/changecustomerbillingentityrequest.md) | :heavy_check_mark:                                                                                   | Target billing entity                                                                                |
+| `opts`                                                                                               | [][dtos.Option](../../models/dtos/option.md)                                                         | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
+
+### Response
+
+**[*dtos.ChangeCustomerBillingEntityResponse](../../models/dtos/changecustomerbillingentityresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400, 404             | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## GetCustomerDeletionRequest
+
+Use when checking the open deletion request of a customer. Requires Super Admin access; service-account credentials are rejected.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getCustomerDeletionRequest" method="get" path="/customers/{id}/deletion-request" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Customers.GetCustomerDeletionRequest(ctx, "<id>")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.CustomerDeletionRequestResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                             | Type                                                  | Required                                              | Description                                           |
+| ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| `ctx`                                                 | [context.Context](https://pkg.go.dev/context#Context) | :heavy_check_mark:                                    | The context to use for the request.                   |
+| `id`                                                  | `string`                                              | :heavy_check_mark:                                    | Customer ID                                           |
+| `opts`                                                | [][dtos.Option](../../models/dtos/option.md)          | :heavy_minus_sign:                                    | The options for this request.                         |
+
+### Response
+
+**[*dtos.GetCustomerDeletionRequestResponse](../../models/dtos/getcustomerdeletionrequestresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400, 404             | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## CreateCustomerDeletionRequest
+
+Use when a customer asks to be deleted. Requires Super Admin access; service-account credentials are rejected. Records the request and suppresses the customer, which becomes unreadable; repeat calls return the existing open request.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createCustomerDeletionRequest" method="post" path="/customers/{id}/deletion-request" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Customers.CreateCustomerDeletionRequest(ctx, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.CustomerDeletionRequestResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                   | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                       | [context.Context](https://pkg.go.dev/context#Context)                                       | :heavy_check_mark:                                                                          | The context to use for the request.                                                         |
+| `id`                                                                                        | `string`                                                                                    | :heavy_check_mark:                                                                          | Customer ID                                                                                 |
+| `body`                                                                                      | [*types.CreateCustomerDeletionRequest](../../models/types/createcustomerdeletionrequest.md) | :heavy_minus_sign:                                                                          | Deletion request                                                                            |
+| `opts`                                                                                      | [][dtos.Option](../../models/dtos/option.md)                                                | :heavy_minus_sign:                                                                          | The options for this request.                                                               |
+
+### Response
+
+**[*dtos.CreateCustomerDeletionRequestResponse](../../models/dtos/createcustomerdeletionrequestresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400, 404             | application/json     |
 | errors.ErrorResponse | 500                  | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 

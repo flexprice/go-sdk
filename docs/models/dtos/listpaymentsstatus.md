@@ -13,8 +13,9 @@ value := dtos.ListPaymentsStatusPublished
 
 ## Values
 
-| Name                          | Value                         |
-| ----------------------------- | ----------------------------- |
-| `ListPaymentsStatusPublished` | published                     |
-| `ListPaymentsStatusDeleted`   | deleted                       |
-| `ListPaymentsStatusArchived`  | archived                      |
+| Name                           | Value                          |
+| ------------------------------ | ------------------------------ |
+| `ListPaymentsStatusPublished`  | published                      |
+| `ListPaymentsStatusDeleted`    | deleted                        |
+| `ListPaymentsStatusArchived`   | archived                       |
+| `ListPaymentsStatusSuppressed` | suppressed                     |

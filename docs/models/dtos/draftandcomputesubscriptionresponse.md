@@ -1,0 +1,9 @@
+# DraftAndComputeSubscriptionResponse
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                              | [types.HTTPMetadata](../../models/types/httpmetadata.md)                                                | :heavy_check_mark:                                                                                      | N/A                                                                                                     |
+| `TriggerSubscriptionWorkflowResponse`                                                                   | [*types.TriggerSubscriptionWorkflowResponse](../../models/types/triggersubscriptionworkflowresponse.md) | :heavy_minus_sign:                                                                                      | Draft-and-compute workflow started                                                                      |

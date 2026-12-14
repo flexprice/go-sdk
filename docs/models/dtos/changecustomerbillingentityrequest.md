@@ -1,0 +1,9 @@
+# ChangeCustomerBillingEntityRequest
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ID`                                                                                                 | `string`                                                                                             | :heavy_check_mark:                                                                                   | Customer ID                                                                                          |
+| `Body`                                                                                               | [types.ChangeCustomerBillingEntityRequest](../../models/types/changecustomerbillingentityrequest.md) | :heavy_check_mark:                                                                                   | Target billing entity                                                                                |

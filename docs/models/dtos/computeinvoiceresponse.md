@@ -1,0 +1,10 @@
+# ComputeInvoiceResponse
+
+
+## Fields
+
+| Field                                                                                     | Type                                                                                      | Required                                                                                  | Description                                                                               |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                | [types.HTTPMetadata](../../models/types/httpmetadata.md)                                  | :heavy_check_mark:                                                                        | N/A                                                                                       |
+| `ComputeInvoiceResponse`                                                                  | [*types.ComputeInvoiceResponse](../../models/types/computeinvoiceresponse.md)             | :heavy_minus_sign:                                                                        | Computed within the request (sync=true)                                                   |
+| `ModelsTemporalWorkflowResult`                                                            | [*types.ModelsTemporalWorkflowResult](../../models/types/modelstemporalworkflowresult.md) | :heavy_minus_sign:                                                                        | Compute workflow started                                                                  |

@@ -15,6 +15,7 @@
 * [GetSubscriptionSchedule](#getsubscriptionschedule) - Get subscription schedule
 * [CancelSubscriptionSchedule](#cancelsubscriptionschedule) - Cancel subscription schedule
 * [QuerySubscription](#querysubscription) - Query subscriptions
+* [DraftAndComputeSubscription](#draftandcomputesubscription) - Draft and compute subscription invoice
 * [GetSubscriptionUsage](#getsubscriptionusage) - Get usage by subscription
 * [GetSubscription](#getsubscription) - Get subscription
 * [UpdateSubscription](#updatesubscription) - Update subscription
@@ -629,6 +630,60 @@ func main() {
 ### Response
 
 **[*dtos.QuerySubscriptionResponse](../../models/dtos/querysubscriptionresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400                  | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## DraftAndComputeSubscription
+
+Use when a subscription's invoice for its current billing period should be created and computed now, without waiting for the period-end run. Starts an asynchronous workflow that creates the draft invoice for the current period (idempotent: calling it again does not create a second draft for the same period) and then computes it. The invoice is not finalized and no payment is attempted.
+The response is 202 with workflow_id, run_id and message, not the invoice: it confirms only that the workflow started. Look the invoice up afterwards by subscription to see the result.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="draftAndComputeSubscription" method="post" path="/subscriptions/temporal/{subscription_id}/draft-and-compute" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Subscriptions.DraftAndComputeSubscription(ctx, "<id>")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.TriggerSubscriptionWorkflowResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                             | Type                                                  | Required                                              | Description                                           |
+| ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| `ctx`                                                 | [context.Context](https://pkg.go.dev/context#Context) | :heavy_check_mark:                                    | The context to use for the request.                   |
+| `subscriptionID`                                      | `string`                                              | :heavy_check_mark:                                    | Subscription ID                                       |
+| `opts`                                                | [][dtos.Option](../../models/dtos/option.md)          | :heavy_minus_sign:                                    | The options for this request.                         |
+
+### Response
+
+**[*dtos.DraftAndComputeSubscriptionResponse](../../models/dtos/draftandcomputesubscriptionresponse.md), error**
 
 ### Errors
 

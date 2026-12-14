@@ -38,9 +38,10 @@ func (e *GetWalletTransactionsOrder) UnmarshalJSON(data []byte) error {
 type GetWalletTransactionsStatus string
 
 const (
-	GetWalletTransactionsStatusPublished GetWalletTransactionsStatus = "published"
-	GetWalletTransactionsStatusDeleted   GetWalletTransactionsStatus = "deleted"
-	GetWalletTransactionsStatusArchived  GetWalletTransactionsStatus = "archived"
+	GetWalletTransactionsStatusPublished  GetWalletTransactionsStatus = "published"
+	GetWalletTransactionsStatusDeleted    GetWalletTransactionsStatus = "deleted"
+	GetWalletTransactionsStatusArchived   GetWalletTransactionsStatus = "archived"
+	GetWalletTransactionsStatusSuppressed GetWalletTransactionsStatus = "suppressed"
 )
 
 func (e GetWalletTransactionsStatus) ToPointer() *GetWalletTransactionsStatus {
@@ -57,6 +58,8 @@ func (e *GetWalletTransactionsStatus) UnmarshalJSON(data []byte) error {
 	case "deleted":
 		fallthrough
 	case "archived":
+		fallthrough
+	case "suppressed":
 		*e = GetWalletTransactionsStatus(v)
 		return nil
 	default:

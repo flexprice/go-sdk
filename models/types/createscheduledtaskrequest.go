@@ -7,11 +7,19 @@ import (
 )
 
 type CreateScheduledTaskRequest struct {
-	ConnectionID string                  `json:"connection_id"`
+	ConnectionID *string                 `json:"connection_id,omitzero"`
+	EmailConfig  *ExportEmailConfig      `json:"email_config,omitzero"`
 	Enabled      *bool                   `json:"enabled,omitzero"`
 	EntityType   ScheduledTaskEntityType `json:"entity_type"`
 	Interval     ScheduledTaskInterval   `json:"interval"`
-	JobConfig    S3JobConfig             `json:"job_config"`
+	JobConfig    *S3JobConfig            `json:"job_config,omitzero"`
+	Name         *string                 `json:"name,omitzero"`
+	Origin       *ExportOrigin           `json:"origin,omitzero"`
+	// Manual exports only; starts a run right after creation.
+	RunNow       *bool               `json:"run_now,omitzero"`
+	RunWindow    *ExportRunWindow    `json:"run_window,omitzero"`
+	Schedule     *ExportSchedule     `json:"schedule,omitzero"`
+	SourceConfig *ExportSourceConfig `json:"source_config,omitzero"`
 }
 
 func (c CreateScheduledTaskRequest) MarshalJSON() ([]byte, error) {
@@ -19,17 +27,24 @@ func (c CreateScheduledTaskRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateScheduledTaskRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, []string{"connection_id", "entity_type", "interval", "job_config"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &c, "", false, []string{"entity_type", "interval"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *CreateScheduledTaskRequest) GetConnectionID() string {
+func (c *CreateScheduledTaskRequest) GetConnectionID() *string {
 	if c == nil {
-		return ""
+		return nil
 	}
 	return c.ConnectionID
+}
+
+func (c *CreateScheduledTaskRequest) GetEmailConfig() *ExportEmailConfig {
+	if c == nil {
+		return nil
+	}
+	return c.EmailConfig
 }
 
 func (c *CreateScheduledTaskRequest) GetEnabled() *bool {
@@ -53,9 +68,51 @@ func (c *CreateScheduledTaskRequest) GetInterval() ScheduledTaskInterval {
 	return c.Interval
 }
 
-func (c *CreateScheduledTaskRequest) GetJobConfig() S3JobConfig {
+func (c *CreateScheduledTaskRequest) GetJobConfig() *S3JobConfig {
 	if c == nil {
-		return S3JobConfig{}
+		return nil
 	}
 	return c.JobConfig
+}
+
+func (c *CreateScheduledTaskRequest) GetName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Name
+}
+
+func (c *CreateScheduledTaskRequest) GetOrigin() *ExportOrigin {
+	if c == nil {
+		return nil
+	}
+	return c.Origin
+}
+
+func (c *CreateScheduledTaskRequest) GetRunNow() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.RunNow
+}
+
+func (c *CreateScheduledTaskRequest) GetRunWindow() *ExportRunWindow {
+	if c == nil {
+		return nil
+	}
+	return c.RunWindow
+}
+
+func (c *CreateScheduledTaskRequest) GetSchedule() *ExportSchedule {
+	if c == nil {
+		return nil
+	}
+	return c.Schedule
+}
+
+func (c *CreateScheduledTaskRequest) GetSourceConfig() *ExportSourceConfig {
+	if c == nil {
+		return nil
+	}
+	return c.SourceConfig
 }

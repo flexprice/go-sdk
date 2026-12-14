@@ -8,13 +8,14 @@ import (
 )
 
 type SecretResponse struct {
-	CreatedAt  *time.Time      `json:"created_at,omitzero"`
-	DisplayID  *string         `json:"display_id,omitzero"`
-	ExpiresAt  *time.Time      `json:"expires_at,omitzero"`
-	ID         *string         `json:"id,omitzero"`
-	LastUsedAt *time.Time      `json:"last_used_at,omitzero"`
-	Name       *string         `json:"name,omitzero"`
-	Provider   *SecretProvider `json:"provider,omitzero"`
+	AllowedCidrs []string        `json:"allowed_cidrs,omitzero"`
+	CreatedAt    *time.Time      `json:"created_at,omitzero"`
+	DisplayID    *string         `json:"display_id,omitzero"`
+	ExpiresAt    *time.Time      `json:"expires_at,omitzero"`
+	ID           *string         `json:"id,omitzero"`
+	LastUsedAt   *time.Time      `json:"last_used_at,omitzero"`
+	Name         *string         `json:"name,omitzero"`
+	Provider     *SecretProvider `json:"provider,omitzero"`
 	// RBAC roles
 	Roles []string `json:"roles,omitzero"`
 	// name of the service account (populated for service_account user_type)
@@ -36,6 +37,13 @@ func (s *SecretResponse) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (s *SecretResponse) GetAllowedCidrs() []string {
+	if s == nil {
+		return nil
+	}
+	return s.AllowedCidrs
 }
 
 func (s *SecretResponse) GetCreatedAt() *time.Time {

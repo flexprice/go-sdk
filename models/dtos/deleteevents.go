@@ -9,9 +9,8 @@ import (
 
 type DeleteEventsResponse struct {
 	HTTPMeta types.HTTPMetadata `json:"-"`
-	// OK
+	// Accepted
 	DeleteEventsResponse *types.DeleteEventsResponse
-	Headers              map[string][]string
 }
 
 func (d DeleteEventsResponse) MarshalJSON() ([]byte, error) {
@@ -19,7 +18,7 @@ func (d DeleteEventsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DeleteEventsResponse) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"HttpMeta", "Headers"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"HttpMeta"}); err != nil {
 		return err
 	}
 	return nil
@@ -37,11 +36,4 @@ func (d *DeleteEventsResponse) GetDeleteEventsResponse() *types.DeleteEventsResp
 		return nil
 	}
 	return d.DeleteEventsResponse
-}
-
-func (d *DeleteEventsResponse) GetHeaders() map[string][]string {
-	if d == nil {
-		return map[string][]string{}
-	}
-	return d.Headers
 }

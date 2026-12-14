@@ -10,7 +10,7 @@ import (
 type UpdateScheduledTaskRequest struct {
 	// Scheduled Task ID
 	ID string `pathParam:"style=simple,explode=false,name=id"`
-	// Update request (enabled: true/false to pause/resume)
+	// Update request (enabled, name, schedule)
 	Body types.UpdateScheduledTaskRequest `request:"mediaType=application/json"`
 }
 

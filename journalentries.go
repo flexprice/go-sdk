@@ -32,7 +32,7 @@ func newJournalEntries(rootSDK *Flexprice, sdkConfig config.SDKConfiguration, ho
 }
 
 // QueryJournalEntry - Query journal entries
-// Use when listing journal entries by period, event type, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
+// Use when listing journal entries by period, event type, entry status, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
 func (s *JournalEntries) QueryJournalEntry(ctx context.Context, request types.JournalFilter, opts ...dtos.Option) (*dtos.QueryJournalEntryResponse, error) {
 	o := dtos.Options{}
 	supportedOptions := []string{

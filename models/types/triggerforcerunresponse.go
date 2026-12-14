@@ -11,7 +11,8 @@ type TriggerForceRunResponse struct {
 	EndTime *time.Time `json:"end_time,omitzero"`
 	Message *string    `json:"message,omitzero"`
 	// "custom" or "automatic"
-	Mode       *string    `json:"mode,omitzero"`
+	Mode *string `json:"mode,omitzero"`
+	// Omitted when the run computes its own window.
 	StartTime  *time.Time `json:"start_time,omitzero"`
 	WorkflowID *string    `json:"workflow_id,omitzero"`
 }

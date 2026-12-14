@@ -14,6 +14,7 @@ type JournalEntryResponse struct {
 	CreatedAt          *time.Time            `json:"created_at,omitzero"`
 	Currency           *string               `json:"currency,omitzero"`
 	CustomerID         *string               `json:"customer_id,omitzero"`
+	EntryStatus        *JournalEntryStatus   `json:"entry_status,omitzero"`
 	EventType          *JournalEventType     `json:"event_type,omitzero"`
 	ID                 *string               `json:"id,omitzero"`
 	Lines              []JournalLineResponse `json:"lines,omitzero"`
@@ -73,6 +74,13 @@ func (j *JournalEntryResponse) GetCustomerID() *string {
 		return nil
 	}
 	return j.CustomerID
+}
+
+func (j *JournalEntryResponse) GetEntryStatus() *JournalEntryStatus {
+	if j == nil {
+		return nil
+	}
+	return j.EntryStatus
 }
 
 func (j *JournalEntryResponse) GetEventType() *JournalEventType {

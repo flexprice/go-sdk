@@ -8,6 +8,7 @@ import (
 )
 
 type CreateAPIKeyRequest struct {
+	AllowedCidrs     []string   `json:"allowed_cidrs,omitzero"`
 	ExpiresAt        *time.Time `json:"expires_at,omitzero"`
 	Name             string     `json:"name"`
 	ServiceAccountID *string    `json:"service_account_id,omitzero"`
@@ -23,6 +24,13 @@ func (c *CreateAPIKeyRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (c *CreateAPIKeyRequest) GetAllowedCidrs() []string {
+	if c == nil {
+		return nil
+	}
+	return c.AllowedCidrs
 }
 
 func (c *CreateAPIKeyRequest) GetExpiresAt() *time.Time {

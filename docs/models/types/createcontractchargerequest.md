@@ -1,0 +1,16 @@
+# CreateContractChargeRequest
+
+
+## Fields
+
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `BillingPeriod`                                                    | [*types.BillingPeriod](../../models/types/billingperiod.md)        | :heavy_minus_sign:                                                 | N/A                                                                |
+| `BillingPeriodCount`                                               | `*int64`                                                           | :heavy_minus_sign:                                                 | N/A                                                                |
+| `BillingTerms`                                                     | [][types.BillingTermInput](../../models/types/billingterminput.md) | :heavy_check_mark:                                                 | N/A                                                                |
+| `Description`                                                      | `*string`                                                          | :heavy_minus_sign:                                                 | N/A                                                                |
+| `DisplayName`                                                      | `*string`                                                          | :heavy_minus_sign:                                                 | N/A                                                                |
+| `Metadata`                                                         | map[string]`string`                                                | :heavy_minus_sign:                                                 | N/A                                                                |
+| `ProductID`                                                        | `*string`                                                          | :heavy_minus_sign:                                                 | N/A                                                                |
+| `ProductLookupKey`                                                 | `*string`                                                          | :heavy_minus_sign:                                                 | N/A                                                                |
+| `TotalAmount`                                                      | `*string`                                                          | :heavy_minus_sign:                                                 | N/A                                                                |

@@ -5,11 +5,11 @@ package types
 type ScheduledTaskInterval string
 
 const (
-	ScheduledTaskIntervalFifteenMin ScheduledTaskInterval = "15MIN"
-	ScheduledTaskIntervalThirtyMin  ScheduledTaskInterval = "30MIN"
-	ScheduledTaskIntervalCustom     ScheduledTaskInterval = "custom"
-	ScheduledTaskIntervalHourly     ScheduledTaskInterval = "hourly"
-	ScheduledTaskIntervalDaily      ScheduledTaskInterval = "daily"
+	ScheduledTaskIntervalHourly  ScheduledTaskInterval = "hourly"
+	ScheduledTaskIntervalDaily   ScheduledTaskInterval = "daily"
+	ScheduledTaskIntervalWeekly  ScheduledTaskInterval = "weekly"
+	ScheduledTaskIntervalMonthly ScheduledTaskInterval = "monthly"
+	ScheduledTaskIntervalManual  ScheduledTaskInterval = "manual"
 )
 
 func (e ScheduledTaskInterval) ToPointer() *ScheduledTaskInterval {
@@ -20,7 +20,7 @@ func (e ScheduledTaskInterval) ToPointer() *ScheduledTaskInterval {
 func (e *ScheduledTaskInterval) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "15MIN", "30MIN", "custom", "hourly", "daily":
+		case "hourly", "daily", "weekly", "monthly", "manual":
 			return true
 		}
 	}

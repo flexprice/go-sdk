@@ -7,18 +7,43 @@ import (
 	"time"
 )
 
+type Extraction struct {
+}
+
+func (e Extraction) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *Extraction) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
 type ContractResponse struct {
 	Associations   []ContractAssociationResponse `json:"associations,omitzero"`
 	ContractStatus *ContractStatus               `json:"contract_status,omitzero"`
+	ContractValue  *string                       `json:"contract_value,omitzero"`
 	CreatedAt      *time.Time                    `json:"created_at,omitzero"`
 	Currency       *string                       `json:"currency,omitzero"`
 	CustomerID     *string                       `json:"customer_id,omitzero"`
-	EndedAt        *time.Time                    `json:"ended_at,omitzero"`
-	ID             *string                       `json:"id,omitzero"`
-	Status         *Status                       `json:"status,omitzero"`
-	TermEnd        *time.Time                    `json:"term_end,omitzero"`
-	TermStart      *time.Time                    `json:"term_start,omitzero"`
-	UpdatedAt      *time.Time                    `json:"updated_at,omitzero"`
+	Document       *ContractDocument             `json:"document,omitzero"`
+	// DocumentTitle is the title printed on the contract's main document, as read.
+	DocumentTitle    *string                   `json:"document_title,omitzero"`
+	EndedAt          *time.Time                `json:"ended_at,omitzero"`
+	EnvironmentID    *string                   `json:"environment_id,omitzero"`
+	Extraction       *Extraction               `json:"extraction,omitzero"`
+	ExtractionError  *string                   `json:"extraction_error,omitzero"`
+	ExtractionStatus *ContractExtractionStatus `json:"extraction_status,omitzero"`
+	ID               *string                   `json:"id,omitzero"`
+	// Name is the contract's name: the reviewer's, else "Customer · Contract type · Start month".
+	Name      *string    `json:"name,omitzero"`
+	Status    *Status    `json:"status,omitzero"`
+	TenantID  *string    `json:"tenant_id,omitzero"`
+	TermEnd   *time.Time `json:"term_end,omitzero"`
+	TermStart *time.Time `json:"term_start,omitzero"`
+	UpdatedAt *time.Time `json:"updated_at,omitzero"`
 }
 
 func (c ContractResponse) MarshalJSON() ([]byte, error) {
@@ -46,6 +71,13 @@ func (c *ContractResponse) GetContractStatus() *ContractStatus {
 	return c.ContractStatus
 }
 
+func (c *ContractResponse) GetContractValue() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ContractValue
+}
+
 func (c *ContractResponse) GetCreatedAt() *time.Time {
 	if c == nil {
 		return nil
@@ -67,11 +99,53 @@ func (c *ContractResponse) GetCustomerID() *string {
 	return c.CustomerID
 }
 
+func (c *ContractResponse) GetDocument() *ContractDocument {
+	if c == nil {
+		return nil
+	}
+	return c.Document
+}
+
+func (c *ContractResponse) GetDocumentTitle() *string {
+	if c == nil {
+		return nil
+	}
+	return c.DocumentTitle
+}
+
 func (c *ContractResponse) GetEndedAt() *time.Time {
 	if c == nil {
 		return nil
 	}
 	return c.EndedAt
+}
+
+func (c *ContractResponse) GetEnvironmentID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.EnvironmentID
+}
+
+func (c *ContractResponse) GetExtraction() *Extraction {
+	if c == nil {
+		return nil
+	}
+	return c.Extraction
+}
+
+func (c *ContractResponse) GetExtractionError() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ExtractionError
+}
+
+func (c *ContractResponse) GetExtractionStatus() *ContractExtractionStatus {
+	if c == nil {
+		return nil
+	}
+	return c.ExtractionStatus
 }
 
 func (c *ContractResponse) GetID() *string {
@@ -81,11 +155,25 @@ func (c *ContractResponse) GetID() *string {
 	return c.ID
 }
 
+func (c *ContractResponse) GetName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Name
+}
+
 func (c *ContractResponse) GetStatus() *Status {
 	if c == nil {
 		return nil
 	}
 	return c.Status
+}
+
+func (c *ContractResponse) GetTenantID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.TenantID
 }
 
 func (c *ContractResponse) GetTermEnd() *time.Time {

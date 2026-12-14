@@ -22,7 +22,7 @@ type UpdateCustomerRequest struct {
 	AddressState *string `json:"address_state,omitzero"`
 	// billing_currency updates the invoicing currency; send "" to clear it back to the charge currency
 	BillingCurrency *string `json:"billing_currency,omitzero"`
-	// billing_entity_id cannot be changed; sending it is rejected
+	// billing_entity_id cannot be changed here; sending it is rejected. Use POST /customers/{id}/billing-entity
 	BillingEntityID *string `json:"billing_entity_id,omitzero"`
 	// contact is the updated contact number for the customer (e.g. phone)
 	Contact *string `json:"contact,omitzero"`

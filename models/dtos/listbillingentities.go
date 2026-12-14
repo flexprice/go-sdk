@@ -38,9 +38,10 @@ func (e *ListBillingEntitiesOrder) UnmarshalJSON(data []byte) error {
 type ListBillingEntitiesStatus string
 
 const (
-	ListBillingEntitiesStatusPublished ListBillingEntitiesStatus = "published"
-	ListBillingEntitiesStatusDeleted   ListBillingEntitiesStatus = "deleted"
-	ListBillingEntitiesStatusArchived  ListBillingEntitiesStatus = "archived"
+	ListBillingEntitiesStatusPublished  ListBillingEntitiesStatus = "published"
+	ListBillingEntitiesStatusDeleted    ListBillingEntitiesStatus = "deleted"
+	ListBillingEntitiesStatusArchived   ListBillingEntitiesStatus = "archived"
+	ListBillingEntitiesStatusSuppressed ListBillingEntitiesStatus = "suppressed"
 )
 
 func (e ListBillingEntitiesStatus) ToPointer() *ListBillingEntitiesStatus {
@@ -57,6 +58,8 @@ func (e *ListBillingEntitiesStatus) UnmarshalJSON(data []byte) error {
 	case "deleted":
 		fallthrough
 	case "archived":
+		fallthrough
+	case "suppressed":
 		*e = ListBillingEntitiesStatus(v)
 		return nil
 	default:

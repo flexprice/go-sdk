@@ -8,6 +8,9 @@ import (
 )
 
 value := types.CustomerFilterOrderAsc
+
+// Open enum: custom values can be created with a direct type cast
+custom := types.CustomerFilterOrder("custom_value")
 ```
 
 

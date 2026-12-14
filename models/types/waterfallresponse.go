@@ -7,6 +7,10 @@ import (
 )
 
 type WaterfallResponse struct {
+	// every currency with entries, most entries first
+	Currencies []string `json:"currencies,omitzero"`
+	// the currency reported
+	Currency   *string             `json:"currency,omitzero"`
 	Items      []WaterfallRow      `json:"items,omitzero"`
 	Pagination *PaginationResponse `json:"pagination,omitzero"`
 	// per period over all rows, never paged
@@ -22,6 +26,20 @@ func (w *WaterfallResponse) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (w *WaterfallResponse) GetCurrencies() []string {
+	if w == nil {
+		return nil
+	}
+	return w.Currencies
+}
+
+func (w *WaterfallResponse) GetCurrency() *string {
+	if w == nil {
+		return nil
+	}
+	return w.Currency
 }
 
 func (w *WaterfallResponse) GetItems() []WaterfallRow {

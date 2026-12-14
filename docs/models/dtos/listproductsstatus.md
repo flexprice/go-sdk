@@ -13,8 +13,9 @@ value := dtos.ListProductsStatusPublished
 
 ## Values
 
-| Name                          | Value                         |
-| ----------------------------- | ----------------------------- |
-| `ListProductsStatusPublished` | published                     |
-| `ListProductsStatusDeleted`   | deleted                       |
-| `ListProductsStatusArchived`  | archived                      |
+| Name                           | Value                          |
+| ------------------------------ | ------------------------------ |
+| `ListProductsStatusPublished`  | published                      |
+| `ListProductsStatusDeleted`    | deleted                        |
+| `ListProductsStatusArchived`   | archived                       |
+| `ListProductsStatusSuppressed` | suppressed                     |

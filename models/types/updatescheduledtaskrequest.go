@@ -7,7 +7,10 @@ import (
 )
 
 type UpdateScheduledTaskRequest struct {
-	Enabled bool `json:"enabled"`
+	EmailConfig *ExportEmailConfig `json:"email_config,omitzero"`
+	Enabled     *bool              `json:"enabled,omitzero"`
+	Name        *string            `json:"name,omitzero"`
+	Schedule    *ExportSchedule    `json:"schedule,omitzero"`
 }
 
 func (u UpdateScheduledTaskRequest) MarshalJSON() ([]byte, error) {
@@ -15,15 +18,36 @@ func (u UpdateScheduledTaskRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (u *UpdateScheduledTaskRequest) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &u, "", false, []string{"enabled"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (u *UpdateScheduledTaskRequest) GetEnabled() bool {
+func (u *UpdateScheduledTaskRequest) GetEmailConfig() *ExportEmailConfig {
 	if u == nil {
-		return false
+		return nil
+	}
+	return u.EmailConfig
+}
+
+func (u *UpdateScheduledTaskRequest) GetEnabled() *bool {
+	if u == nil {
+		return nil
 	}
 	return u.Enabled
+}
+
+func (u *UpdateScheduledTaskRequest) GetName() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Name
+}
+
+func (u *UpdateScheduledTaskRequest) GetSchedule() *ExportSchedule {
+	if u == nil {
+		return nil
+	}
+	return u.Schedule
 }

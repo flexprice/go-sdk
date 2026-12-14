@@ -36,24 +36,26 @@ func (e *JournalFilterOrder) UnmarshalJSON(data []byte) error {
 }
 
 type JournalFilter struct {
-	AccountingPeriodIds []string            `json:"accounting_period_ids,omitzero"`
-	Accounts            []LedgerAccountKey  `json:"accounts,omitzero"`
-	ContractIds         []string            `json:"contract_ids,omitzero"`
-	CustomerIds         []string            `json:"customer_ids,omitzero"`
-	EndTime             *time.Time          `json:"end_time,omitzero"`
-	EventTypes          []JournalEventType  `json:"event_types,omitzero"`
-	Expand              *string             `json:"expand,omitzero"`
-	Filters             []FilterCondition   `json:"filters,omitzero"`
-	JournalEntryIds     []string            `json:"journal_entry_ids,omitzero"`
-	Limit               *int64              `json:"limit,omitzero"`
-	Offset              *int64              `json:"offset,omitzero"`
-	Order               *JournalFilterOrder `json:"order,omitzero"`
-	PobIds              []string            `json:"pob_ids,omitzero"`
-	Sort                []SortCondition     `json:"sort,omitzero"`
-	SourceEntityIds     []string            `json:"source_entity_ids,omitzero"`
-	SourceEntityType    *RevRecEntityType   `json:"source_entity_type,omitzero"`
-	StartTime           *time.Time          `json:"start_time,omitzero"`
-	Status              *Status             `json:"status,omitzero"`
+	AccountingPeriodIds []string             `json:"accounting_period_ids,omitzero"`
+	Accounts            []LedgerAccountKey   `json:"accounts,omitzero"`
+	ContractIds         []string             `json:"contract_ids,omitzero"`
+	CustomerIds         []string             `json:"customer_ids,omitzero"`
+	EndTime             *time.Time           `json:"end_time,omitzero"`
+	EntryStatuses       []JournalEntryStatus `json:"entry_statuses,omitzero"`
+	EventTypes          []JournalEventType   `json:"event_types,omitzero"`
+	Expand              *string              `json:"expand,omitzero"`
+	Filters             []FilterCondition    `json:"filters,omitzero"`
+	JournalEntryIds     []string             `json:"journal_entry_ids,omitzero"`
+	Limit               *int64               `json:"limit,omitzero"`
+	Offset              *int64               `json:"offset,omitzero"`
+	Order               *JournalFilterOrder  `json:"order,omitzero"`
+	PobIds              []string             `json:"pob_ids,omitzero"`
+	Sort                []SortCondition      `json:"sort,omitzero"`
+	SourceEntityIds     []string             `json:"source_entity_ids,omitzero"`
+	SourceEntityType    *RevRecEntityType    `json:"source_entity_type,omitzero"`
+	StartTime           *time.Time           `json:"start_time,omitzero"`
+	Status              *Status              `json:"status,omitzero"`
+	SubscriptionIds     []string             `json:"subscription_ids,omitzero"`
 }
 
 func (j JournalFilter) MarshalJSON() ([]byte, error) {
@@ -100,6 +102,13 @@ func (j *JournalFilter) GetEndTime() *time.Time {
 		return nil
 	}
 	return j.EndTime
+}
+
+func (j *JournalFilter) GetEntryStatuses() []JournalEntryStatus {
+	if j == nil {
+		return nil
+	}
+	return j.EntryStatuses
 }
 
 func (j *JournalFilter) GetEventTypes() []JournalEventType {
@@ -191,4 +200,11 @@ func (j *JournalFilter) GetStatus() *Status {
 		return nil
 	}
 	return j.Status
+}
+
+func (j *JournalFilter) GetSubscriptionIds() []string {
+	if j == nil {
+		return nil
+	}
+	return j.SubscriptionIds
 }

@@ -13,8 +13,9 @@ value := dtos.GetWalletTransactionsStatusPublished
 
 ## Values
 
-| Name                                   | Value                                  |
-| -------------------------------------- | -------------------------------------- |
-| `GetWalletTransactionsStatusPublished` | published                              |
-| `GetWalletTransactionsStatusDeleted`   | deleted                                |
-| `GetWalletTransactionsStatusArchived`  | archived                               |
+| Name                                    | Value                                   |
+| --------------------------------------- | --------------------------------------- |
+| `GetWalletTransactionsStatusPublished`  | published                               |
+| `GetWalletTransactionsStatusDeleted`    | deleted                                 |
+| `GetWalletTransactionsStatusArchived`   | archived                                |
+| `GetWalletTransactionsStatusSuppressed` | suppressed                              |

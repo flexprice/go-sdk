@@ -10,12 +10,19 @@ import (
 type ScheduledTaskResponse struct {
 	ConnectionID  *string                  `json:"connection_id,omitzero"`
 	CreatedAt     *time.Time               `json:"created_at,omitzero"`
+	EmailConfig   *ExportEmailConfig       `json:"email_config,omitzero"`
 	Enabled       *bool                    `json:"enabled,omitzero"`
 	EntityType    *ScheduledTaskEntityType `json:"entity_type,omitzero"`
 	EnvironmentID *string                  `json:"environment_id,omitzero"`
 	ID            *string                  `json:"id,omitzero"`
 	Interval      *ScheduledTaskInterval   `json:"interval,omitzero"`
 	JobConfig     *S3JobConfig             `json:"job_config,omitzero"`
+	ManagedCopy   *bool                    `json:"managed_copy,omitzero"`
+	Name          *string                  `json:"name,omitzero"`
+	Origin        *ExportOrigin            `json:"origin,omitzero"`
+	Run           *TriggerForceRunResponse `json:"run,omitzero"`
+	Schedule      *ExportSchedule          `json:"schedule,omitzero"`
+	SourceConfig  *ExportSourceConfig      `json:"source_config,omitzero"`
 	Status        *string                  `json:"status,omitzero"`
 	TenantID      *string                  `json:"tenant_id,omitzero"`
 	UpdatedAt     *time.Time               `json:"updated_at,omitzero"`
@@ -44,6 +51,13 @@ func (s *ScheduledTaskResponse) GetCreatedAt() *time.Time {
 		return nil
 	}
 	return s.CreatedAt
+}
+
+func (s *ScheduledTaskResponse) GetEmailConfig() *ExportEmailConfig {
+	if s == nil {
+		return nil
+	}
+	return s.EmailConfig
 }
 
 func (s *ScheduledTaskResponse) GetEnabled() *bool {
@@ -86,6 +100,48 @@ func (s *ScheduledTaskResponse) GetJobConfig() *S3JobConfig {
 		return nil
 	}
 	return s.JobConfig
+}
+
+func (s *ScheduledTaskResponse) GetManagedCopy() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.ManagedCopy
+}
+
+func (s *ScheduledTaskResponse) GetName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Name
+}
+
+func (s *ScheduledTaskResponse) GetOrigin() *ExportOrigin {
+	if s == nil {
+		return nil
+	}
+	return s.Origin
+}
+
+func (s *ScheduledTaskResponse) GetRun() *TriggerForceRunResponse {
+	if s == nil {
+		return nil
+	}
+	return s.Run
+}
+
+func (s *ScheduledTaskResponse) GetSchedule() *ExportSchedule {
+	if s == nil {
+		return nil
+	}
+	return s.Schedule
+}
+
+func (s *ScheduledTaskResponse) GetSourceConfig() *ExportSourceConfig {
+	if s == nil {
+		return nil
+	}
+	return s.SourceConfig
 }
 
 func (s *ScheduledTaskResponse) GetStatus() *string {

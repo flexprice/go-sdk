@@ -3,8 +3,6 @@
 package types
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/flexprice/go-sdk/v2/internal/utils"
 	"time"
 )
@@ -19,20 +17,16 @@ const (
 func (e CustomerFilterOrder) ToPointer() *CustomerFilterOrder {
 	return &e
 }
-func (e *CustomerFilterOrder) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CustomerFilterOrder) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "asc", "desc":
+			return true
+		}
 	}
-	switch v {
-	case "asc":
-		fallthrough
-	case "desc":
-		*e = CustomerFilterOrder(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CustomerFilterOrder: %v", v)
-	}
+	return false
 }
 
 type CustomerFilter struct {

@@ -8,6 +8,9 @@ import (
 )
 
 value := types.DataTypeString
+
+// Open enum: custom values can be created with a direct type cast
+custom := types.DataType("custom_value")
 ```
 
 

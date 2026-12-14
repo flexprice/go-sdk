@@ -12,6 +12,7 @@
 * [GetInvoice](#getinvoice) - Get invoice
 * [UpdateInvoice](#updateinvoice) - Update invoice
 * [TriggerInvoiceCommsWebhook](#triggerinvoicecommswebhook) - Trigger invoice communication webhook
+* [ComputeInvoice](#computeinvoice) - Compute invoice
 * [SendInvoiceEmail](#sendinvoiceemail) - Email invoice to customer
 * [ListInvoiceEmails](#listinvoiceemails) - List invoice emails
 * [FinalizeInvoice](#finalizeinvoice) - Finalize invoice
@@ -456,6 +457,61 @@ func main() {
 ### Response
 
 **[*dtos.TriggerInvoiceCommsWebhookResponse](../../models/dtos/triggerinvoicecommswebhookresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400, 404             | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## ComputeInvoice
+
+Use when a draft or skipped invoice needs its line items, discounts and totals brought up to date (e.g. after usage or subscription changes, before finalizing). Only draft or skipped invoices can be computed; any other status returns a validation error. Only subscription invoices are recomputed from current usage and prices: a one-off or credit invoice keeps its existing line items and amounts, and the compute still reports success. The invoice is not finalized and no payment is attempted. When a renewal invoice ends up skipped, the compute also tries to release the new period's held credit grants. This is best effort: if the release fails, the error is logged, the compute still succeeds and the grants can stay pending, so a successful compute does not confirm that they were applied.
+By default the compute runs asynchronously: the response is 202 with workflow_id, run_id and message, and it confirms only that the workflow started, so fetch the invoice afterwards to see the result. Pass sync=true to compute within the request and get 200 with the invoice and a skipped flag.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="computeInvoice" method="post" path="/invoices/{id}/compute" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Invoices.ComputeInvoice(ctx, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ComputeInvoiceResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                               | Type                                                                                    | Required                                                                                | Description                                                                             |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `ctx`                                                                                   | [context.Context](https://pkg.go.dev/context#Context)                                   | :heavy_check_mark:                                                                      | The context to use for the request.                                                     |
+| `id`                                                                                    | `string`                                                                                | :heavy_check_mark:                                                                      | Invoice ID                                                                              |
+| `sync`                                                                                  | `*bool`                                                                                 | :heavy_minus_sign:                                                                      | Compute within the request and return the invoice (default: false, runs asynchronously) |
+| `opts`                                                                                  | [][dtos.Option](../../models/dtos/option.md)                                            | :heavy_minus_sign:                                                                      | The options for this request.                                                           |
+
+### Response
+
+**[*dtos.ComputeInvoiceResponse](../../models/dtos/computeinvoiceresponse.md), error**
 
 ### Errors
 

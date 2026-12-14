@@ -5,9 +5,10 @@ package types
 type ReportValueType string
 
 const (
-	ReportValueTypeMoney ReportValueType = "money"
-	ReportValueTypeCount ReportValueType = "count"
-	ReportValueTypeDays  ReportValueType = "days"
+	ReportValueTypeMoney   ReportValueType = "money"
+	ReportValueTypeCount   ReportValueType = "count"
+	ReportValueTypeDays    ReportValueType = "days"
+	ReportValueTypePercent ReportValueType = "percent"
 )
 
 func (e ReportValueType) ToPointer() *ReportValueType {
@@ -18,7 +19,7 @@ func (e ReportValueType) ToPointer() *ReportValueType {
 func (e *ReportValueType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "money", "count", "days":
+		case "money", "count", "days", "percent":
 			return true
 		}
 	}

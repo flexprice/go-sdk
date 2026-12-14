@@ -1,0 +1,9 @@
+# GetCustomerDeletionRequestByExternalIDResponse
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                      | [types.HTTPMetadata](../../models/types/httpmetadata.md)                                        | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `CustomerDeletionRequestResponse`                                                               | [*types.CustomerDeletionRequestResponse](../../models/types/customerdeletionrequestresponse.md) | :heavy_minus_sign:                                                                              | OK                                                                                              |

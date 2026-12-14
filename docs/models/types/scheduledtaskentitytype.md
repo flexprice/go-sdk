@@ -26,3 +26,6 @@ custom := types.ScheduledTaskEntityType("custom_value")
 | `ScheduledTaskEntityTypeCreditUsage`    | credit_usage                            |
 | `ScheduledTaskEntityTypeUsageAnalytics` | usage_analytics                         |
 | `ScheduledTaskEntityTypeRevenueFacts`   | revenue_facts                           |
+| `ScheduledTaskEntityTypeReport`         | report                                  |
+| `ScheduledTaskEntityTypeAnalyticsView`  | analytics_view                          |
+| `ScheduledTaskEntityTypeCustomers`      | customers                               |

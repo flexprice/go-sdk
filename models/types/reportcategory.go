@@ -10,6 +10,7 @@ const (
 	ReportCategoryCustomers   ReportCategory = "customers"
 	ReportCategoryCredits     ReportCategory = "credits"
 	ReportCategoryUsage       ReportCategory = "usage"
+	ReportCategoryPayments    ReportCategory = "payments"
 )
 
 func (e ReportCategory) ToPointer() *ReportCategory {
@@ -20,7 +21,7 @@ func (e ReportCategory) ToPointer() *ReportCategory {
 func (e *ReportCategory) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "billing", "receivables", "customers", "credits", "usage":
+		case "billing", "receivables", "customers", "credits", "usage", "payments":
 			return true
 		}
 	}

@@ -12,6 +12,7 @@
 * [GetWallet](#getwallet) - Get wallet
 * [UpdateWallet](#updatewallet) - Update a wallet
 * [GetWalletBalance](#getwalletbalance) - Get wallet balance
+* [DebitWallet](#debitwallet) - Debit wallet
 * [TerminateWallet](#terminatewallet) - Terminate a wallet
 * [TopUpWallet](#topupwallet) - Top up wallet
 * [GetWalletTransactions](#getwallettransactions) - Get wallet transactions
@@ -446,6 +447,66 @@ func main() {
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
 | errors.ErrorResponse | 400, 404             | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## DebitWallet
+
+Use when taking credits out of a customer's wallet for something they did (e.g. a credit-based product charging credits per export or search). Debits the given number of credits from an active wallet; a wallet that is not active returns an error. transaction_reason must be MANUAL_BALANCE_DEBIT. Send a non-empty idempotency_key that is unique per debit: reusing a non-empty key returns a 409 and debits nothing. Keys are shared by every wallet transaction in the environment, including top-ups and other wallets, so a 409 alone does not prove that this debit went through before. An empty key is accepted but gives no protection, so a retry with it debits again.
+The debit is not refused when the balance is too low. Read the balance first (GET /wallets/{id}/balance/real-time) and block the action when real_time_credit_balance does not cover the debit. Do not rely on a response where is_cached_fallback is true: that balance can be older than the latest debits. Even a fresh check is not atomic: two debits at the same time can both pass it and take the balance below zero.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="debitWallet" method="post" path="/wallets/{id}/debit" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"github.com/flexprice/go-sdk/v2/models/types"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Wallets.DebitWallet(ctx, "<id>", types.ManualBalanceDebitRequest{
+        Credits: "<value>",
+        IdempotencyKey: "<value>",
+        TransactionReason: types.TransactionReasonManualBalanceDebit,
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.WalletResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `ctx`                                                                              | [context.Context](https://pkg.go.dev/context#Context)                              | :heavy_check_mark:                                                                 | The context to use for the request.                                                |
+| `id`                                                                               | `string`                                                                           | :heavy_check_mark:                                                                 | Wallet ID                                                                          |
+| `body`                                                                             | [types.ManualBalanceDebitRequest](../../models/types/manualbalancedebitrequest.md) | :heavy_check_mark:                                                                 | Debit request                                                                      |
+| `opts`                                                                             | [][dtos.Option](../../models/dtos/option.md)                                       | :heavy_minus_sign:                                                                 | The options for this request.                                                      |
+
+### Response
+
+**[*dtos.DebitWalletResponse](../../models/dtos/debitwalletresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400, 404, 409        | application/json     |
 | errors.ErrorResponse | 500                  | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 

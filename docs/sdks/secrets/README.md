@@ -7,6 +7,7 @@
 * [ListAPIKeys](#listapikeys) - List API keys
 * [CreateAPIKey](#createapikey) - Create a new API key
 * [DeleteAPIKey](#deleteapikey) - Delete an API key
+* [UpdateAPIKey](#updateapikey) - Update an API key's allowed IPs
 
 ## ListAPIKeys
 
@@ -170,5 +171,62 @@ func main() {
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
 | errors.ErrorResponse | 404                  | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## UpdateAPIKey
+
+Use when changing which source IPs may use a private API key. Replaces the whole list; an empty list allows all IPs. Changes take up to 2 minutes to apply.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateApiKey" method="patch" path="/secrets/api/keys/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"github.com/flexprice/go-sdk/v2/models/types"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Secrets.UpdateAPIKey(ctx, "<id>", types.UpdateAPIKeyRequest{
+        AllowedCidrs: []string{},
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.SecretResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `ctx`                                                                  | [context.Context](https://pkg.go.dev/context#Context)                  | :heavy_check_mark:                                                     | The context to use for the request.                                    |
+| `id`                                                                   | `string`                                                               | :heavy_check_mark:                                                     | API key ID                                                             |
+| `body`                                                                 | [types.UpdateAPIKeyRequest](../../models/types/updateapikeyrequest.md) | :heavy_check_mark:                                                     | API key update request                                                 |
+| `opts`                                                                 | [][dtos.Option](../../models/dtos/option.md)                           | :heavy_minus_sign:                                                     | The options for this request.                                          |
+
+### Response
+
+**[*dtos.UpdateAPIKeyResponse](../../models/dtos/updateapikeyresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400, 403, 404        | application/json     |
 | errors.ErrorResponse | 500                  | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |

@@ -4,8 +4,67 @@
 
 ### Available Operations
 
+* [GetInvoicingSchedule](#getinvoicingschedule) - Get invoicing schedule
 * [GetRevenueRollforward](#getrevenuerollforward) - Get revenue rollforward
 * [GetRevenueWaterfall](#getrevenuewaterfall) - Get revenue waterfall
+
+## GetInvoicingSchedule
+
+Use when showing what contracts or subscriptions invoiced, voided and will still invoice per month, as invoice totals. Invoiced and void come from finalized and voided invoices on their billing date; upcoming comes from draft invoices and the invoice preview of each period not invoiced yet. Covers at most 36 months.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getInvoicingSchedule" method="post" path="/revenue_reports/invoicing_schedule" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"github.com/flexprice/go-sdk/v2/models/types"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.RevenueReports.GetInvoicingSchedule(ctx, types.InvoicingScheduleRequest{
+        Currency: "Metical",
+        PeriodEnd: "<value>",
+        PeriodStart: "<value>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.InvoicingScheduleResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                        | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `ctx`                                                                            | [context.Context](https://pkg.go.dev/context#Context)                            | :heavy_check_mark:                                                               | The context to use for the request.                                              |
+| `request`                                                                        | [types.InvoicingScheduleRequest](../../models/types/invoicingschedulerequest.md) | :heavy_check_mark:                                                               | The request object to use for the request.                                       |
+| `opts`                                                                           | [][dtos.Option](../../models/dtos/option.md)                                     | :heavy_minus_sign:                                                               | The options for this request.                                                    |
+
+### Response
+
+**[*dtos.GetInvoicingScheduleResponse](../../models/dtos/getinvoicingscheduleresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400                  | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
 
 ## GetRevenueRollforward
 
@@ -20,7 +79,6 @@ package main
 import(
 	"context"
 	flexprice "github.com/flexprice/go-sdk/v2"
-	"github.com/flexprice/go-sdk/v2/types"
 	"github.com/flexprice/go-sdk/v2/models/types"
 	"log"
 )
@@ -33,8 +91,7 @@ func main() {
     )
 
     res, err := s.RevenueReports.GetRevenueRollforward(ctx, types.RollforwardRequest{
-        Currency: "Moldovan Leu",
-        PeriodStart: types.MustTimeFromString("2025-06-02T22:16:06.570Z"),
+        PeriodStart: "<value>",
     })
     if err != nil {
         log.Fatal(err)
@@ -78,7 +135,6 @@ package main
 import(
 	"context"
 	flexprice "github.com/flexprice/go-sdk/v2"
-	"github.com/flexprice/go-sdk/v2/types"
 	"github.com/flexprice/go-sdk/v2/models/types"
 	"log"
 )
@@ -91,9 +147,8 @@ func main() {
     )
 
     res, err := s.RevenueReports.GetRevenueWaterfall(ctx, types.WaterfallRequest{
-        Currency: "Dalasi",
-        PeriodEnd: types.MustTimeFromString("2025-08-28T20:02:24.445Z"),
-        PeriodStart: types.MustTimeFromString("2024-03-13T15:39:09.277Z"),
+        PeriodEnd: "<value>",
+        PeriodStart: "<value>",
     })
     if err != nil {
         log.Fatal(err)

@@ -8,18 +8,21 @@ import (
 )
 
 type PerformanceObligationResponse struct {
-	AmortizationMethod *AmortizationMethod                        `json:"amortization_method,omitzero"`
-	Associations       []PerformanceObligationAssociationResponse `json:"associations,omitzero"`
-	ContractID         *string                                    `json:"contract_id,omitzero"`
-	CreatedAt          *time.Time                                 `json:"created_at,omitzero"`
-	ID                 *string                                    `json:"id,omitzero"`
-	Name               *string                                    `json:"name,omitzero"`
-	PobStatus          *PerformanceObligationStatus               `json:"pob_status,omitzero"`
-	RecognitionMethod  *RecognitionMethod                         `json:"recognition_method,omitzero"`
-	ServiceEnd         *time.Time                                 `json:"service_end,omitzero"`
-	ServiceStart       *time.Time                                 `json:"service_start,omitzero"`
-	Status             *Status                                    `json:"status,omitzero"`
-	UpdatedAt          *time.Time                                 `json:"updated_at,omitzero"`
+	AllocatedAmount    *string             `json:"allocated_amount,omitzero"`
+	AmortizationMethod *AmortizationMethod `json:"amortization_method,omitzero"`
+	ContractID         *string             `json:"contract_id,omitzero"`
+	CreatedAt          *time.Time          `json:"created_at,omitzero"`
+	// EarnedToDate is the revenue its posted (draft and finalized) journal entries recognized; previews are left out.
+	EarnedToDate      *string                      `json:"earned_to_date,omitzero"`
+	ID                *string                      `json:"id,omitzero"`
+	Name              *string                      `json:"name,omitzero"`
+	PobStatus         *PerformanceObligationStatus `json:"pob_status,omitzero"`
+	ProductID         *string                      `json:"product_id,omitzero"`
+	RecognitionMethod *RecognitionMethod           `json:"recognition_method,omitzero"`
+	ServiceEnd        *time.Time                   `json:"service_end,omitzero"`
+	ServiceStart      *time.Time                   `json:"service_start,omitzero"`
+	Status            *Status                      `json:"status,omitzero"`
+	UpdatedAt         *time.Time                   `json:"updated_at,omitzero"`
 }
 
 func (p PerformanceObligationResponse) MarshalJSON() ([]byte, error) {
@@ -33,18 +36,18 @@ func (p *PerformanceObligationResponse) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+func (p *PerformanceObligationResponse) GetAllocatedAmount() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AllocatedAmount
+}
+
 func (p *PerformanceObligationResponse) GetAmortizationMethod() *AmortizationMethod {
 	if p == nil {
 		return nil
 	}
 	return p.AmortizationMethod
-}
-
-func (p *PerformanceObligationResponse) GetAssociations() []PerformanceObligationAssociationResponse {
-	if p == nil {
-		return nil
-	}
-	return p.Associations
 }
 
 func (p *PerformanceObligationResponse) GetContractID() *string {
@@ -59,6 +62,13 @@ func (p *PerformanceObligationResponse) GetCreatedAt() *time.Time {
 		return nil
 	}
 	return p.CreatedAt
+}
+
+func (p *PerformanceObligationResponse) GetEarnedToDate() *string {
+	if p == nil {
+		return nil
+	}
+	return p.EarnedToDate
 }
 
 func (p *PerformanceObligationResponse) GetID() *string {
@@ -80,6 +90,13 @@ func (p *PerformanceObligationResponse) GetPobStatus() *PerformanceObligationSta
 		return nil
 	}
 	return p.PobStatus
+}
+
+func (p *PerformanceObligationResponse) GetProductID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ProductID
 }
 
 func (p *PerformanceObligationResponse) GetRecognitionMethod() *RecognitionMethod {

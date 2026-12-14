@@ -5,9 +5,10 @@ package types
 type Status string
 
 const (
-	StatusPublished Status = "published"
-	StatusDeleted   Status = "deleted"
-	StatusArchived  Status = "archived"
+	StatusPublished  Status = "published"
+	StatusDeleted    Status = "deleted"
+	StatusArchived   Status = "archived"
+	StatusSuppressed Status = "suppressed"
 )
 
 func (e Status) ToPointer() *Status {
@@ -18,7 +19,7 @@ func (e Status) ToPointer() *Status {
 func (e *Status) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "published", "deleted", "archived":
+		case "published", "deleted", "archived", "suppressed":
 			return true
 		}
 	}

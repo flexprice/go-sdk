@@ -13,8 +13,9 @@ value := dtos.ListBillingEntitiesStatusPublished
 
 ## Values
 
-| Name                                 | Value                                |
-| ------------------------------------ | ------------------------------------ |
-| `ListBillingEntitiesStatusPublished` | published                            |
-| `ListBillingEntitiesStatusDeleted`   | deleted                              |
-| `ListBillingEntitiesStatusArchived`  | archived                             |
+| Name                                  | Value                                 |
+| ------------------------------------- | ------------------------------------- |
+| `ListBillingEntitiesStatusPublished`  | published                             |
+| `ListBillingEntitiesStatusDeleted`    | deleted                               |
+| `ListBillingEntitiesStatusArchived`   | archived                              |
+| `ListBillingEntitiesStatusSuppressed` | suppressed                            |
