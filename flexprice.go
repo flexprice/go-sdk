@@ -102,6 +102,7 @@ type Flexprice struct {
 	TaxAssociations        *TaxAssociations
 	TaxRates               *TaxRates
 	Tenants                *Tenants
+	Transactions           *Transactions
 	UsageRecords           *UsageRecords
 	Users                  *Users
 	Wallets                *Wallets
@@ -182,10 +183,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Flexprice {
 	sdk := &Flexprice{
-		SDKVersion: "2.1.57",
+		SDKVersion: "2.1.58",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 2.1.57 2.948.4 1.0 github.com/flexprice/go-sdk/v2",
-			SDKVersion:        "2.1.57",
+			UserAgent:         "speakeasy-sdk/go 2.1.58 2.948.4 1.0 github.com/flexprice/go-sdk/v2",
+			SDKVersion:        "2.1.58",
 			GenVersion:        "2.948.4",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
@@ -248,6 +249,7 @@ func New(opts ...SDKOption) *Flexprice {
 	sdk.TaxAssociations = newTaxAssociations(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.TaxRates = newTaxRates(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Tenants = newTenants(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Transactions = newTransactions(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.UsageRecords = newUsageRecords(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Users = newUsers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Wallets = newWallets(sdk, sdk.sdkConfiguration, sdk.hooks)

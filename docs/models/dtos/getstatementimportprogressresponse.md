@@ -1,0 +1,9 @@
+# GetStatementImportProgressResponse
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                      | [types.HTTPMetadata](../../models/types/httpmetadata.md)                                        | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `StatementImportProgressResponse`                                                               | [*types.StatementImportProgressResponse](../../models/types/statementimportprogressresponse.md) | :heavy_minus_sign:                                                                              | OK                                                                                              |

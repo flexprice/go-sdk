@@ -7,40 +7,40 @@ import (
 	"github.com/flexprice/go-sdk/v2/models/types"
 )
 
-type File struct {
+type UploadContractFile struct {
 	FileName string `multipartForm:"name=fileName"`
 	// This field accepts []byte data or io.Reader implementations, such as *os.File.
 	Content any `multipartForm:"content"`
 }
 
-func (f File) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(f, "", false)
+func (u UploadContractFile) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
 }
 
-func (f *File) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &f, "", false, []string{"fileName", "content"}); err != nil {
+func (u *UploadContractFile) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, []string{"fileName", "content"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (f *File) GetFileName() string {
-	if f == nil {
+func (u *UploadContractFile) GetFileName() string {
+	if u == nil {
 		return ""
 	}
-	return f.FileName
+	return u.FileName
 }
 
-func (f *File) GetContent() any {
-	if f == nil {
+func (u *UploadContractFile) GetContent() any {
+	if u == nil {
 		return nil
 	}
-	return f.Content
+	return u.Content
 }
 
 type UploadContractRequest struct {
 	// Contract file (PDF, PNG or JPG, up to 20 MB)
-	File File `multipartForm:"file,name=file"`
+	File UploadContractFile `multipartForm:"file,name=file"`
 }
 
 func (u UploadContractRequest) MarshalJSON() ([]byte, error) {
@@ -54,9 +54,9 @@ func (u *UploadContractRequest) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (u *UploadContractRequest) GetFile() File {
+func (u *UploadContractRequest) GetFile() UploadContractFile {
 	if u == nil {
-		return File{}
+		return UploadContractFile{}
 	}
 	return u.File
 }

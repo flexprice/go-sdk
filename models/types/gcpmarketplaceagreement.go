@@ -10,7 +10,8 @@ type GCPMarketplaceAgreement struct {
 	// writes the customer mapping; not read in the report payload
 	AccountID string `json:"account_id"`
 	// -> services.report's metricName (always "{service_name}/usage_fee")
-	MetricName string `json:"metric_name"`
+	MetricName      string              `json:"metric_name"`
+	MetricValueType *GCPMetricValueType `json:"metric_value_type,omitzero"`
 	// -> services.report URL's service_name; identifies the product
 	ServiceName string `json:"service_name"`
 	// -> services.report's consumerId; identifies the buyer
@@ -40,6 +41,13 @@ func (g *GCPMarketplaceAgreement) GetMetricName() string {
 		return ""
 	}
 	return g.MetricName
+}
+
+func (g *GCPMarketplaceAgreement) GetMetricValueType() *GCPMetricValueType {
+	if g == nil {
+		return nil
+	}
+	return g.MetricValueType
 }
 
 func (g *GCPMarketplaceAgreement) GetServiceName() string {

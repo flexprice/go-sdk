@@ -1,0 +1,11 @@
+# SuggestionCustomerCandidate
+
+
+## Fields
+
+| Field                                                                                     | Type                                                                                      | Required                                                                                  | Description                                                                               |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `CustomerID`                                                                              | `*string`                                                                                 | :heavy_minus_sign:                                                                        | N/A                                                                                       |
+| `Email`                                                                                   | `*string`                                                                                 | :heavy_minus_sign:                                                                        | N/A                                                                                       |
+| `Evidence`                                                                                | [*types.SuggestionSuggestionEvidence](../../models/types/suggestionsuggestionevidence.md) | :heavy_minus_sign:                                                                        | N/A                                                                                       |
+| `Name`                                                                                    | `*string`                                                                                 | :heavy_minus_sign:                                                                        | N/A                                                                                       |

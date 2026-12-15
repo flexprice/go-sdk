@@ -7,6 +7,9 @@ import (
 )
 
 type MeterFilter struct {
+	// Exclude skips this meter when the property matches any listed value.
+	// Missing properties pass exclusions. By default, every filter must match.
+	Exclude *bool `json:"exclude,omitzero"`
 	// Key is the key for the filter from $event.properties
 	// Currently we support only first level keys in the properties and not nested keys
 	Key *string `json:"key,omitzero"`
@@ -24,6 +27,13 @@ func (m *MeterFilter) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (m *MeterFilter) GetExclude() *bool {
+	if m == nil {
+		return nil
+	}
+	return m.Exclude
 }
 
 func (m *MeterFilter) GetKey() *string {

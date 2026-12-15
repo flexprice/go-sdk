@@ -97,7 +97,7 @@ func main() {
     }
 
     res, err := s.Contracts.UploadContract(ctx, dtos.UploadContractRequest{
-        File: dtos.File{
+        File: dtos.UploadContractFile{
             FileName: "example.file",
             Content: example,
         },

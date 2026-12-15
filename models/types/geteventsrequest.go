@@ -15,6 +15,8 @@ type GetEventsRequest struct {
 	EventID *string `json:"event_id,omitzero"`
 	// Event name / Unique identifier for the event in your system
 	EventName *string `json:"event_name,omitzero"`
+	// Skip events matching any listed value on any of these properties. Missing properties pass.
+	ExcludedPropertyFilters map[string][]string `json:"excluded_property_filters,omitzero"`
 	// Customer ID in your system that was sent with the event
 	ExternalCustomerID *string `json:"external_customer_id,omitzero"`
 	// First key to iterate over the events
@@ -68,6 +70,13 @@ func (g *GetEventsRequest) GetEventName() *string {
 		return nil
 	}
 	return g.EventName
+}
+
+func (g *GetEventsRequest) GetExcludedPropertyFilters() map[string][]string {
+	if g == nil {
+		return nil
+	}
+	return g.ExcludedPropertyFilters
 }
 
 func (g *GetEventsRequest) GetExternalCustomerID() *string {

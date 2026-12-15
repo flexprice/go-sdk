@@ -13,6 +13,8 @@ const (
 	SystemEntityTypePayment           SystemEntityType = "payment"
 	SystemEntityTypeCreditNote        SystemEntityType = "credit_note"
 	SystemEntityTypeRefund            SystemEntityType = "refund"
+	SystemEntityTypeBankTransaction   SystemEntityType = "bank_transaction"
+	SystemEntityTypeAlias             SystemEntityType = "alias"
 	SystemEntityTypeWallet            SystemEntityType = "wallet"
 	SystemEntityTypeEntitlement       SystemEntityType = "entitlement"
 	SystemEntityTypeCheckoutSession   SystemEntityType = "checkout_session"
@@ -32,7 +34,7 @@ func (e SystemEntityType) ToPointer() *SystemEntityType {
 func (e *SystemEntityType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "feature", "customer", "plan", "subscription", "invoice", "payment", "credit_note", "refund", "wallet", "entitlement", "checkout_session", "payment_method", "price", "event", "commitment", "billing_term", "billing_instalment":
+		case "feature", "customer", "plan", "subscription", "invoice", "payment", "credit_note", "refund", "bank_transaction", "alias", "wallet", "entitlement", "checkout_session", "payment_method", "price", "event", "commitment", "billing_term", "billing_instalment":
 			return true
 		}
 	}

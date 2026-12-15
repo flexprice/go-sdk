@@ -26,6 +26,8 @@ custom := types.SystemEntityType("custom_value")
 | `SystemEntityTypePayment`           | payment                             |
 | `SystemEntityTypeCreditNote`        | credit_note                         |
 | `SystemEntityTypeRefund`            | refund                              |
+| `SystemEntityTypeBankTransaction`   | bank_transaction                    |
+| `SystemEntityTypeAlias`             | alias                               |
 | `SystemEntityTypeWallet`            | wallet                              |
 | `SystemEntityTypeEntitlement`       | entitlement                         |
 | `SystemEntityTypeCheckoutSession`   | checkout_session                    |
