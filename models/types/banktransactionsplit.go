@@ -6,39 +6,39 @@ import (
 	"github.com/flexprice/go-sdk/v2/internal/utils"
 )
 
-type BankTransactionSplit struct {
+type BanktransactionSplit struct {
 	// CustomerName is the confirmed customer's name when the line was confirmed.
-	CustomerName    *string                    `json:"customer_name,omitzero"`
-	Lines           []BankTransactionSplitLine `json:"lines,omitzero"`
-	UnappliedAmount *string                    `json:"unapplied_amount,omitzero"`
+	CustomerName    *string      `json:"customer_name,omitzero"`
+	Lines           []SchemaLine `json:"lines,omitzero"`
+	UnappliedAmount *string      `json:"unapplied_amount,omitzero"`
 }
 
-func (b BankTransactionSplit) MarshalJSON() ([]byte, error) {
+func (b BanktransactionSplit) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(b, "", false)
 }
 
-func (b *BankTransactionSplit) UnmarshalJSON(data []byte) error {
+func (b *BanktransactionSplit) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (b *BankTransactionSplit) GetCustomerName() *string {
+func (b *BanktransactionSplit) GetCustomerName() *string {
 	if b == nil {
 		return nil
 	}
 	return b.CustomerName
 }
 
-func (b *BankTransactionSplit) GetLines() []BankTransactionSplitLine {
+func (b *BanktransactionSplit) GetLines() []SchemaLine {
 	if b == nil {
 		return nil
 	}
 	return b.Lines
 }
 
-func (b *BankTransactionSplit) GetUnappliedAmount() *string {
+func (b *BanktransactionSplit) GetUnappliedAmount() *string {
 	if b == nil {
 		return nil
 	}

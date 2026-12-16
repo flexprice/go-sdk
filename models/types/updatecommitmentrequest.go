@@ -14,6 +14,7 @@ type UpdateCommitmentRequest struct {
 	InvoiceLabel       *string           `json:"invoice_label,omitzero"`
 	Metadata           map[string]string `json:"metadata,omitzero"`
 	Name               *string           `json:"name,omitzero"`
+	ProductID          *string           `json:"product_id,omitzero"`
 }
 
 func (u UpdateCommitmentRequest) MarshalJSON() ([]byte, error) {
@@ -60,4 +61,11 @@ func (u *UpdateCommitmentRequest) GetName() *string {
 		return nil
 	}
 	return u.Name
+}
+
+func (u *UpdateCommitmentRequest) GetProductID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ProductID
 }

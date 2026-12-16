@@ -6,6 +6,7 @@ type ScheduledTaskEntityType string
 
 const (
 	ScheduledTaskEntityTypeEvents         ScheduledTaskEntityType = "events"
+	ScheduledTaskEntityTypeRawEvents      ScheduledTaskEntityType = "raw_events"
 	ScheduledTaskEntityTypeInvoice        ScheduledTaskEntityType = "invoice"
 	ScheduledTaskEntityTypeCreditTopups   ScheduledTaskEntityType = "credit_topups"
 	ScheduledTaskEntityTypeWalletDebits   ScheduledTaskEntityType = "wallet_debits"
@@ -26,7 +27,7 @@ func (e ScheduledTaskEntityType) ToPointer() *ScheduledTaskEntityType {
 func (e *ScheduledTaskEntityType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "events", "invoice", "credit_topups", "wallet_debits", "wallet_ledger", "credit_usage", "usage_analytics", "revenue_facts", "report", "analytics_view", "customers":
+		case "events", "raw_events", "invoice", "credit_topups", "wallet_debits", "wallet_ledger", "credit_usage", "usage_analytics", "revenue_facts", "report", "analytics_view", "customers":
 			return true
 		}
 	}

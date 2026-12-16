@@ -6,39 +6,39 @@ import (
 	"github.com/flexprice/go-sdk/v2/internal/utils"
 )
 
-type BankTransactionSplitLine struct {
+type BanktransactionLine struct {
 	Amount    *string `json:"amount,omitzero"`
 	InvoiceID string  `json:"invoice_id"`
 	// InvoiceNumber is the invoice's number, set when the line is confirmed; a request's value is ignored.
 	InvoiceNumber *string `json:"invoice_number,omitzero"`
 }
 
-func (b BankTransactionSplitLine) MarshalJSON() ([]byte, error) {
+func (b BanktransactionLine) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(b, "", false)
 }
 
-func (b *BankTransactionSplitLine) UnmarshalJSON(data []byte) error {
+func (b *BanktransactionLine) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &b, "", false, []string{"invoice_id"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (b *BankTransactionSplitLine) GetAmount() *string {
+func (b *BanktransactionLine) GetAmount() *string {
 	if b == nil {
 		return nil
 	}
 	return b.Amount
 }
 
-func (b *BankTransactionSplitLine) GetInvoiceID() string {
+func (b *BanktransactionLine) GetInvoiceID() string {
 	if b == nil {
 		return ""
 	}
 	return b.InvoiceID
 }
 
-func (b *BankTransactionSplitLine) GetInvoiceNumber() *string {
+func (b *BanktransactionLine) GetInvoiceNumber() *string {
 	if b == nil {
 		return nil
 	}

@@ -16,7 +16,8 @@ type UsageBreakdownItem struct {
 	// percentage is the percentage of total line item cost from this group (optional)
 	Percentage *string `json:"percentage,omitzero"`
 	// usage is the total usage amount from this group (optional, for additional context)
-	Usage *string `json:"usage,omitzero"`
+	Usage        *string `json:"usage,omitzero"`
+	UsageDisplay *string `json:"usage_display,omitzero"`
 }
 
 func (u UsageBreakdownItem) MarshalJSON() ([]byte, error) {
@@ -63,4 +64,11 @@ func (u *UsageBreakdownItem) GetUsage() *string {
 		return nil
 	}
 	return u.Usage
+}
+
+func (u *UsageBreakdownItem) GetUsageDisplay() *string {
+	if u == nil {
+		return nil
+	}
+	return u.UsageDisplay
 }

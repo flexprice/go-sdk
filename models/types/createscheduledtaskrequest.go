@@ -7,7 +7,9 @@ import (
 )
 
 type CreateScheduledTaskRequest struct {
-	ConnectionID *string                 `json:"connection_id,omitzero"`
+	ConnectionID *string `json:"connection_id,omitzero"`
+	// Storage targets; excludes connection_id.
+	Destinations []ExportDestination     `json:"destinations,omitzero"`
 	EmailConfig  *ExportEmailConfig      `json:"email_config,omitzero"`
 	Enabled      *bool                   `json:"enabled,omitzero"`
 	EntityType   ScheduledTaskEntityType `json:"entity_type"`
@@ -38,6 +40,13 @@ func (c *CreateScheduledTaskRequest) GetConnectionID() *string {
 		return nil
 	}
 	return c.ConnectionID
+}
+
+func (c *CreateScheduledTaskRequest) GetDestinations() []ExportDestination {
+	if c == nil {
+		return nil
+	}
+	return c.Destinations
 }
 
 func (c *CreateScheduledTaskRequest) GetEmailConfig() *ExportEmailConfig {

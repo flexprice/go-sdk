@@ -103,7 +103,7 @@ func main() {
     )
 
     res, err := s.ScheduledTasks.CreateScheduledTask(ctx, types.CreateScheduledTaskRequest{
-        EntityType: types.ScheduledTaskEntityTypeRevenueFacts,
+        EntityType: types.ScheduledTaskEntityTypeUsageAnalytics,
         Interval: types.ScheduledTaskIntervalWeekly,
     })
     if err != nil {

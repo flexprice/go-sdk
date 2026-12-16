@@ -1,0 +1,9 @@
+# RemoveBillingEntityBrandingAssetRequest
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ID`                                                                                                     | `string`                                                                                                 | :heavy_check_mark:                                                                                       | Billing entity ID                                                                                        |
+| `Asset`                                                                                                  | [dtos.RemoveBillingEntityBrandingAssetAsset](../../models/dtos/removebillingentitybrandingassetasset.md) | :heavy_check_mark:                                                                                       | Asset                                                                                                    |

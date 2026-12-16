@@ -7,10 +7,12 @@ import (
 )
 
 type UpdateScheduledTaskRequest struct {
-	EmailConfig *ExportEmailConfig `json:"email_config,omitzero"`
-	Enabled     *bool              `json:"enabled,omitzero"`
-	Name        *string            `json:"name,omitzero"`
-	Schedule    *ExportSchedule    `json:"schedule,omitzero"`
+	// Nil keeps; empty uses Flexprice storage.
+	Destinations []ExportDestination `json:"destinations,omitzero"`
+	EmailConfig  *ExportEmailConfig  `json:"email_config,omitzero"`
+	Enabled      *bool               `json:"enabled,omitzero"`
+	Name         *string             `json:"name,omitzero"`
+	Schedule     *ExportSchedule     `json:"schedule,omitzero"`
 }
 
 func (u UpdateScheduledTaskRequest) MarshalJSON() ([]byte, error) {
@@ -22,6 +24,13 @@ func (u *UpdateScheduledTaskRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (u *UpdateScheduledTaskRequest) GetDestinations() []ExportDestination {
+	if u == nil {
+		return nil
+	}
+	return u.Destinations
 }
 
 func (u *UpdateScheduledTaskRequest) GetEmailConfig() *ExportEmailConfig {

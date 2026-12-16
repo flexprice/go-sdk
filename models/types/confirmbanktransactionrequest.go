@@ -7,8 +7,8 @@ import (
 )
 
 type ConfirmBankTransactionRequest struct {
-	CustomerID *string                    `json:"customer_id,omitzero"`
-	Lines      []BankTransactionSplitLine `json:"lines"`
+	CustomerID *string               `json:"customer_id,omitzero"`
+	Lines      []BanktransactionLine `json:"lines"`
 }
 
 func (c ConfirmBankTransactionRequest) MarshalJSON() ([]byte, error) {
@@ -29,9 +29,9 @@ func (c *ConfirmBankTransactionRequest) GetCustomerID() *string {
 	return c.CustomerID
 }
 
-func (c *ConfirmBankTransactionRequest) GetLines() []BankTransactionSplitLine {
+func (c *ConfirmBankTransactionRequest) GetLines() []BanktransactionLine {
 	if c == nil {
-		return []BankTransactionSplitLine{}
+		return []BanktransactionLine{}
 	}
 	return c.Lines
 }

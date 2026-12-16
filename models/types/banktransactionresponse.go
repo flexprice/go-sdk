@@ -29,7 +29,7 @@ type BankTransactionResponse struct {
 	ReconciliationReason *string                `json:"reconciliation_reason,omitzero"`
 	ReconciliationStatus *BankTransactionStatus `json:"reconciliation_status,omitzero"`
 	Source               *BankTransactionSource `json:"source,omitzero"`
-	Split                *BankTransactionSplit  `json:"split,omitzero"`
+	Split                *BanktransactionSplit  `json:"split,omitzero"`
 	Status               *Status                `json:"status,omitzero"`
 	// Suggestions is what matching suggests, one entry per type; CustomerID and Split hold only what a person chose.
 	Suggestions []SuggestionSuggestion `json:"suggestions,omitzero"`
@@ -183,7 +183,7 @@ func (b *BankTransactionResponse) GetSource() *BankTransactionSource {
 	return b.Source
 }
 
-func (b *BankTransactionResponse) GetSplit() *BankTransactionSplit {
+func (b *BankTransactionResponse) GetSplit() *BanktransactionSplit {
 	if b == nil {
 		return nil
 	}

@@ -7,20 +7,20 @@ import (
 )
 
 type S3JobConfig struct {
-	// S3 bucket name
+	// Bucket name.
 	Bucket      *string            `json:"bucket,omitzero"`
 	Compression *S3CompressionType `json:"compression,omitzero"`
 	Encryption  *S3EncryptionType  `json:"encryption,omitzero"`
-	// Custom S3-compatible endpoint URL; must be https on a publicly routable host
+	// Public https S3-compatible endpoint.
 	EndpointURL *string `json:"endpoint_url,omitzero"`
 	// Optional user-selected metadata columns
 	ExportMetadataFields []ExportMetadataField `json:"export_metadata_fields,omitzero"`
-	// Optional prefix for S3 keys (e.g., "flexprice-exports/")
+	// Optional object key prefix.
 	KeyPrefix *string         `json:"key_prefix,omitzero"`
 	Provider  *SecretProvider `json:"provider,omitzero"`
-	// AWS region (e.g., "us-west-2")
+	// Cloud region, e.g. us-west-2.
 	Region *string `json:"region,omitzero"`
-	// Use path-style addressing (required for MinIO)
+	// Path-style addressing, needed for MinIO.
 	UsePathStyle *bool `json:"use_path_style,omitzero"`
 }
 

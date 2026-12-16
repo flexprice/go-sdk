@@ -50,6 +50,7 @@ type InvoiceLineItemResponse struct {
 	PriceUnitAmount       *string `json:"price_unit_amount,omitzero"`
 	PriceUnitID           *string `json:"price_unit_id,omitzero"`
 	Quantity              *string `json:"quantity,omitzero"`
+	QuantityDisplay       *string `json:"quantity_display,omitzero"`
 	Status                *Status `json:"status,omitzero"`
 	SubscriptionID        *string `json:"subscription_id,omitzero"`
 	// sub_line_item_id links this invoice line item to the subscription_line_item that generated it.
@@ -303,6 +304,13 @@ func (i *InvoiceLineItemResponse) GetQuantity() *string {
 		return nil
 	}
 	return i.Quantity
+}
+
+func (i *InvoiceLineItemResponse) GetQuantityDisplay() *string {
+	if i == nil {
+		return nil
+	}
+	return i.QuantityDisplay
 }
 
 func (i *InvoiceLineItemResponse) GetStatus() *Status {

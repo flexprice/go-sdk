@@ -10,6 +10,8 @@ type ScheduledTaskCapabilitiesResponse struct {
 	// CustomerFilter is true when customer_filter exports are enabled.
 	CustomerFilter *bool                  `json:"customer_filter,omitzero"`
 	Email          *ExportEmailCapability `json:"email,omitzero"`
+	// MultiDestination enables several destinations.
+	MultiDestination *bool `json:"multi_destination,omitzero"`
 }
 
 func (s ScheduledTaskCapabilitiesResponse) MarshalJSON() ([]byte, error) {
@@ -35,4 +37,11 @@ func (s *ScheduledTaskCapabilitiesResponse) GetEmail() *ExportEmailCapability {
 		return nil
 	}
 	return s.Email
+}
+
+func (s *ScheduledTaskCapabilitiesResponse) GetMultiDestination() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.MultiDestination
 }

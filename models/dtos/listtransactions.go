@@ -24,6 +24,7 @@ const (
 	ClassificationDoublePayment      Classification = "double_payment"
 	ClassificationCurrencyMismatch   Classification = "currency_mismatch"
 	ClassificationNotCustomerPayment Classification = "not_customer_payment"
+	ClassificationSuggestionFailed   Classification = "suggestion_failed"
 )
 
 func (e Classification) ToPointer() *Classification {
@@ -58,6 +59,8 @@ func (e *Classification) UnmarshalJSON(data []byte) error {
 	case "currency_mismatch":
 		fallthrough
 	case "not_customer_payment":
+		fallthrough
+	case "suggestion_failed":
 		*e = Classification(v)
 		return nil
 	default:

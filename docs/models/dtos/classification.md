@@ -27,3 +27,4 @@ value := dtos.ClassificationExactMatch
 | `ClassificationDoublePayment`      | double_payment                     |
 | `ClassificationCurrencyMismatch`   | currency_mismatch                  |
 | `ClassificationNotCustomerPayment` | not_customer_payment               |
+| `ClassificationSuggestionFailed`   | suggestion_failed                  |

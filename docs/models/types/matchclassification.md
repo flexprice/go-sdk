@@ -30,3 +30,4 @@ custom := types.MatchClassification("custom_value")
 | `MatchClassificationDoublePayment`      | double_payment                          |
 | `MatchClassificationCurrencyMismatch`   | currency_mismatch                       |
 | `MatchClassificationNotCustomerPayment` | not_customer_payment                    |
+| `MatchClassificationSuggestionFailed`   | suggestion_failed                       |

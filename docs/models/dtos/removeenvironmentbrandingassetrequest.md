@@ -1,0 +1,9 @@
+# RemoveEnvironmentBrandingAssetRequest
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ID`                                                                                                 | `string`                                                                                             | :heavy_check_mark:                                                                                   | Environment ID                                                                                       |
+| `Asset`                                                                                              | [dtos.RemoveEnvironmentBrandingAssetAsset](../../models/dtos/removeenvironmentbrandingassetasset.md) | :heavy_check_mark:                                                                                   | Asset                                                                                                |

@@ -10,6 +10,7 @@ import (
 type ScheduledTaskResponse struct {
 	ConnectionID  *string                  `json:"connection_id,omitzero"`
 	CreatedAt     *time.Time               `json:"created_at,omitzero"`
+	Destinations  []ExportDestination      `json:"destinations,omitzero"`
 	EmailConfig   *ExportEmailConfig       `json:"email_config,omitzero"`
 	Enabled       *bool                    `json:"enabled,omitzero"`
 	EntityType    *ScheduledTaskEntityType `json:"entity_type,omitzero"`
@@ -51,6 +52,13 @@ func (s *ScheduledTaskResponse) GetCreatedAt() *time.Time {
 		return nil
 	}
 	return s.CreatedAt
+}
+
+func (s *ScheduledTaskResponse) GetDestinations() []ExportDestination {
+	if s == nil {
+		return nil
+	}
+	return s.Destinations
 }
 
 func (s *ScheduledTaskResponse) GetEmailConfig() *ExportEmailConfig {

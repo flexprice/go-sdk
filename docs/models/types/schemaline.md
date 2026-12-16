@@ -1,4 +1,4 @@
-# BankTransactionSplitLine
+# SchemaLine
 
 
 ## Fields

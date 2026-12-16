@@ -9,6 +9,7 @@
 * [CommitStatementImport](#commitstatementimport) - Import a bank statement
 * [PreviewStatementImport](#previewstatementimport) - Preview a bank statement
 * [GetStatementImportProgress](#getstatementimportprogress) - Get a statement import's progress
+* [RetryStatementMatching](#retrystatementmatching) - Retry matching for a statement's failed lines
 * [GetBankTransaction](#getbanktransaction) - Get a bank transaction
 * [ConfirmBankTransaction](#confirmbanktransaction) - Confirm a bank transaction
 * [IgnoreBankTransaction](#ignorebanktransaction) - Ignore a bank transaction
@@ -300,6 +301,60 @@ func main() {
 | errors.ErrorResponse | 404                  | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
+## RetryStatementMatching
+
+Use when matching failed for some of an imported statement's lines (classification suggestion_failed), for example because the AI provider was out of credit or slow. Those lines go back to matching under the same 5-minute budget; poll the import's progress until classified equals total. Confirmed, ignored and person-edited lines are left alone. With all_pending, every pending line no person has handled (no customer or split chosen, not confirmed or ignored) goes back to matching, whatever matching made of it. A call with nothing to reset while some lines are still unclassified returns reset 0 and starts a run for them. When the run cannot be started the call fails with 503 and every reset line goes back to what it was, so it can be retried.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="retryStatementMatching" method="post" path="/transactions/imports/{file_sha256}/retry" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Transactions.RetryStatementMatching(ctx, "<value>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.RetryStatementMatchingResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                   | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                       | [context.Context](https://pkg.go.dev/context#Context)                                       | :heavy_check_mark:                                                                          | The context to use for the request.                                                         |
+| `fileSha256`                                                                                | `string`                                                                                    | :heavy_check_mark:                                                                          | The file's file_sha256, from the import response                                            |
+| `body`                                                                                      | [*types.RetryStatementMatchingRequest](../../models/types/retrystatementmatchingrequest.md) | :heavy_minus_sign:                                                                          | all_pending: match again every pending line no person handled                               |
+| `opts`                                                                                      | [][dtos.Option](../../models/dtos/option.md)                                                | :heavy_minus_sign:                                                                          | The options for this request.                                                               |
+
+### Response
+
+**[*dtos.RetryStatementMatchingResponse](../../models/dtos/retrystatementmatchingresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 400, 403, 404        | application/json     |
+| errors.ErrorResponse | 503                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
 ## GetBankTransaction
 
 Use to show one bank statement line: the line as read, what matching suggests, and once confirmed the customer and the split.
@@ -377,8 +432,8 @@ func main() {
     )
 
     res, err := s.Transactions.ConfirmBankTransaction(ctx, "<id>", types.ConfirmBankTransactionRequest{
-        Lines: []types.BankTransactionSplitLine{
-            types.BankTransactionSplitLine{
+        Lines: []types.BanktransactionLine{
+            types.BanktransactionLine{
                 InvoiceID: "<id>",
             },
         },

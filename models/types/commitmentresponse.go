@@ -35,6 +35,7 @@ type CommitmentResponse struct {
 	OnEarlyTermination   *CommitmentEarlyTermination `json:"on_early_termination,omitzero"`
 	OveragePriceID       *string                     `json:"overage_price_id,omitzero"`
 	Priority             *int64                      `json:"priority,omitzero"`
+	ProductID            *string                     `json:"product_id,omitzero"`
 	ScopeEntityID        *string                     `json:"scope_entity_id,omitzero"`
 	ScopeEntityType      *CommitmentScopeType        `json:"scope_entity_type,omitzero"`
 	StartDate            *time.Time                  `json:"start_date,omitzero"`
@@ -234,6 +235,13 @@ func (c *CommitmentResponse) GetPriority() *int64 {
 		return nil
 	}
 	return c.Priority
+}
+
+func (c *CommitmentResponse) GetProductID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ProductID
 }
 
 func (c *CommitmentResponse) GetScopeEntityID() *string {

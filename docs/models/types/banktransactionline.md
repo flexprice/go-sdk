@@ -1,0 +1,10 @@
+# BanktransactionLine
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `Amount`                                                                                             | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
+| `InvoiceID`                                                                                          | `string`                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `InvoiceNumber`                                                                                      | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | InvoiceNumber is the invoice's number, set when the line is confirmed; a request's value is ignored. |

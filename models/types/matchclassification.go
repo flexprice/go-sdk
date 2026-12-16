@@ -17,6 +17,7 @@ const (
 	MatchClassificationDoublePayment      MatchClassification = "double_payment"
 	MatchClassificationCurrencyMismatch   MatchClassification = "currency_mismatch"
 	MatchClassificationNotCustomerPayment MatchClassification = "not_customer_payment"
+	MatchClassificationSuggestionFailed   MatchClassification = "suggestion_failed"
 )
 
 func (e MatchClassification) ToPointer() *MatchClassification {
@@ -27,7 +28,7 @@ func (e MatchClassification) ToPointer() *MatchClassification {
 func (e *MatchClassification) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "exact_match", "partial_payment", "multiple_invoices", "overpayment", "likely_match", "ambiguous_match", "unknown_customer", "customer_unclear", "no_matching_invoice", "double_payment", "currency_mismatch", "not_customer_payment":
+		case "exact_match", "partial_payment", "multiple_invoices", "overpayment", "likely_match", "ambiguous_match", "unknown_customer", "customer_unclear", "no_matching_invoice", "double_payment", "currency_mismatch", "not_customer_payment", "suggestion_failed":
 			return true
 		}
 	}

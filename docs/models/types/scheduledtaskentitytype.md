@@ -19,6 +19,7 @@ custom := types.ScheduledTaskEntityType("custom_value")
 | Name                                    | Value                                   |
 | --------------------------------------- | --------------------------------------- |
 | `ScheduledTaskEntityTypeEvents`         | events                                  |
+| `ScheduledTaskEntityTypeRawEvents`      | raw_events                              |
 | `ScheduledTaskEntityTypeInvoice`        | invoice                                 |
 | `ScheduledTaskEntityTypeCreditTopups`   | credit_topups                           |
 | `ScheduledTaskEntityTypeWalletDebits`   | wallet_debits                           |

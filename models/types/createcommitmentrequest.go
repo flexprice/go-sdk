@@ -26,6 +26,7 @@ type CreateCommitmentRequest struct {
 	Name                string                `json:"name"`
 	OveragePrice        *CommitmentPriceInput `json:"overage_price,omitzero"`
 	Priority            *int64                `json:"priority,omitzero"`
+	ProductID           *string               `json:"product_id,omitzero"`
 	Scope               CommitmentScopeInput  `json:"scope"`
 	// StartDate and EndDate within a second after a billing period edge are taken as that edge.
 	StartDate time.Time `json:"start_date"`
@@ -149,6 +150,13 @@ func (c *CreateCommitmentRequest) GetPriority() *int64 {
 		return nil
 	}
 	return c.Priority
+}
+
+func (c *CreateCommitmentRequest) GetProductID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ProductID
 }
 
 func (c *CreateCommitmentRequest) GetScope() CommitmentScopeInput {
