@@ -108,8 +108,10 @@ type SubscriptionResponse struct {
 	LineItemGrouping    *LineItemGrouping                  `json:"line_item_grouping,omitzero"`
 	LineItems           []SubscriptionSubscriptionLineItem `json:"line_items,omitzero"`
 	// LookupKey is the key used to lookup the subscription in our system
-	LookupKey *string           `json:"lookup_key,omitzero"`
-	Metadata  map[string]string `json:"metadata,omitzero"`
+	LookupKey *string `json:"lookup_key,omitzero"`
+	// MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup.
+	MarkupPercent *string           `json:"markup_percent,omitzero"`
+	Metadata      map[string]string `json:"metadata,omitzero"`
 	// OverageFactor is a multiplier applied to usage beyond the commitment amount
 	OverageFactor *string `json:"overage_factor,omitzero"`
 	// ParentSubscriptionID is the parent subscription ID for hierarchy (e.g. child subscription under a parent)
@@ -128,9 +130,10 @@ type SubscriptionResponse struct {
 	Phases []SubscriptionPhaseResponse `json:"phases,omitzero"`
 	Plan   *PlanResponse               `json:"plan,omitzero"`
 	// PlanID is the identifier for the plan in our system
-	PlanID            *string            `json:"plan_id,omitzero"`
-	ProrationBehavior *ProrationBehavior `json:"proration_behavior,omitzero"`
-	Settings          *SettingsOverride  `json:"settings,omitzero"`
+	PlanID            *string                  `json:"plan_id,omitzero"`
+	PricingMode       *SubscriptionPricingMode `json:"pricing_mode,omitzero"`
+	ProrationBehavior *ProrationBehavior       `json:"proration_behavior,omitzero"`
+	Settings          *SettingsOverride        `json:"settings,omitzero"`
 	// StartDate is the start date of the subscription
 	StartDate          *time.Time          `json:"start_date,omitzero"`
 	Status             *Status             `json:"status,omitzero"`
@@ -408,6 +411,13 @@ func (s *SubscriptionResponse) GetLookupKey() *string {
 	return s.LookupKey
 }
 
+func (s *SubscriptionResponse) GetMarkupPercent() *string {
+	if s == nil {
+		return nil
+	}
+	return s.MarkupPercent
+}
+
 func (s *SubscriptionResponse) GetMetadata() map[string]string {
 	if s == nil {
 		return nil
@@ -490,6 +500,13 @@ func (s *SubscriptionResponse) GetPlanID() *string {
 		return nil
 	}
 	return s.PlanID
+}
+
+func (s *SubscriptionResponse) GetPricingMode() *SubscriptionPricingMode {
+	if s == nil {
+		return nil
+	}
+	return s.PricingMode
 }
 
 func (s *SubscriptionResponse) GetProrationBehavior() *ProrationBehavior {

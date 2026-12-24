@@ -8,6 +8,9 @@ import (
 )
 
 value := types.ScheduleTypeImmediate
+
+// Open enum: custom values can be created with a direct type cast
+custom := types.ScheduleType("custom_value")
 ```
 
 

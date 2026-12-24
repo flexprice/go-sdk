@@ -23,3 +23,4 @@ value := types.SubscriptionModifyTypeInheritance
 | `SubscriptionModifyTypeTax`              | tax                                      |
 | `SubscriptionModifyTypeAddon`            | addon                                    |
 | `SubscriptionModifyTypeLineItemChange`   | line_item_change                         |
+| `SubscriptionModifyTypeMarkup`           | markup                                   |

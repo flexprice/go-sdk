@@ -104,8 +104,10 @@ type SubscriptionResponseV2 struct {
 	// Each line item can optionally include expanded price data
 	LineItems []SubscriptionLineItemResponse `json:"line_items,omitzero"`
 	// LookupKey is the key used to lookup the subscription in our system
-	LookupKey *string           `json:"lookup_key,omitzero"`
-	Metadata  map[string]string `json:"metadata,omitzero"`
+	LookupKey *string `json:"lookup_key,omitzero"`
+	// MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup.
+	MarkupPercent *string           `json:"markup_percent,omitzero"`
+	Metadata      map[string]string `json:"metadata,omitzero"`
 	// OverageFactor is a multiplier applied to usage beyond the commitment amount
 	OverageFactor *string `json:"overage_factor,omitzero"`
 	// ParentSubscriptionID is the parent subscription ID for hierarchy (e.g. child subscription under a parent)
@@ -129,9 +131,10 @@ type SubscriptionResponseV2 struct {
 	// PlanPricesOutOfSync is true when the subscription's synced_price_sequence
 	// is behind the plan's current max prices.sequence — i.e. plan-price
 	// changes have not yet been reconciled into this subscription's line items.
-	PlanPricesOutOfSync *bool              `json:"plan_prices_out_of_sync,omitzero"`
-	ProrationBehavior   *ProrationBehavior `json:"proration_behavior,omitzero"`
-	Settings            *SettingsOverride  `json:"settings,omitzero"`
+	PlanPricesOutOfSync *bool                    `json:"plan_prices_out_of_sync,omitzero"`
+	PricingMode         *SubscriptionPricingMode `json:"pricing_mode,omitzero"`
+	ProrationBehavior   *ProrationBehavior       `json:"proration_behavior,omitzero"`
+	Settings            *SettingsOverride        `json:"settings,omitzero"`
 	// StartDate is the start date of the subscription
 	StartDate          *time.Time          `json:"start_date,omitzero"`
 	Status             *Status             `json:"status,omitzero"`
@@ -388,6 +391,13 @@ func (s *SubscriptionResponseV2) GetLookupKey() *string {
 	return s.LookupKey
 }
 
+func (s *SubscriptionResponseV2) GetMarkupPercent() *string {
+	if s == nil {
+		return nil
+	}
+	return s.MarkupPercent
+}
+
 func (s *SubscriptionResponseV2) GetMetadata() map[string]string {
 	if s == nil {
 		return nil
@@ -477,6 +487,13 @@ func (s *SubscriptionResponseV2) GetPlanPricesOutOfSync() *bool {
 		return nil
 	}
 	return s.PlanPricesOutOfSync
+}
+
+func (s *SubscriptionResponseV2) GetPricingMode() *SubscriptionPricingMode {
+	if s == nil {
+		return nil
+	}
+	return s.PricingMode
 }
 
 func (s *SubscriptionResponseV2) GetProrationBehavior() *ProrationBehavior {

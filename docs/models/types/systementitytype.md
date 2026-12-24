@@ -21,6 +21,7 @@ custom := types.SystemEntityType("custom_value")
 | `SystemEntityTypeFeature`           | feature                             |
 | `SystemEntityTypeCustomer`          | customer                            |
 | `SystemEntityTypePlan`              | plan                                |
+| `SystemEntityTypeAddon`             | addon                               |
 | `SystemEntityTypeSubscription`      | subscription                        |
 | `SystemEntityTypeInvoice`           | invoice                             |
 | `SystemEntityTypePayment`           | payment                             |
@@ -37,3 +38,4 @@ custom := types.SystemEntityType("custom_value")
 | `SystemEntityTypeCommitment`        | commitment                          |
 | `SystemEntityTypeBillingTerm`       | billing_term                        |
 | `SystemEntityTypeBillingInstalment` | billing_instalment                  |
+| `SystemEntityTypeWorkflowRun`       | workflow_run                        |

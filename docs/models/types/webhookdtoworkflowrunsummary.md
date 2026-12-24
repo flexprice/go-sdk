@@ -1,0 +1,15 @@
+# WebhookDtoWorkflowRunSummary
+
+
+## Fields
+
+| Field                                                               | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `CompletedAt`                                                       | [*time.Time](https://pkg.go.dev/time#Time)                          | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `Error`                                                             | [*types.WorkflowRunError](../../models/types/workflowrunerror.md)   | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `ID`                                                                | `*string`                                                           | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `IdempotencyKey`                                                    | `*string`                                                           | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `StartedAt`                                                         | [*time.Time](https://pkg.go.dev/time#Time)                          | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `Status`                                                            | [*types.WorkflowRunStatus](../../models/types/workflowrunstatus.md) | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `WorkflowDefinitionID`                                              | `*string`                                                           | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `WorkflowDefinitionVersionID`                                       | `*string`                                                           | :heavy_minus_sign:                                                  | N/A                                                                 |

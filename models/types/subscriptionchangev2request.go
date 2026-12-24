@@ -7,15 +7,20 @@ import (
 )
 
 type SubscriptionChangeV2Request struct {
-	BillingPeriodBehaviour *BillingPeriodBehaviour             `json:"billing_period_behaviour,omitzero"`
-	BillingPeriodConfig    *BillingPeriodConfig                `json:"billing_period_config,omitzero"`
-	ChangeAt               *ScheduleType                       `json:"change_at,omitzero"`
-	EntityPolicies         *SubscriptionChangeEntityPolicies   `json:"entity_policies,omitzero"`
-	IdempotencyKey         *string                             `json:"idempotency_key,omitzero"`
-	Metadata               map[string]string                   `json:"metadata,omitzero"`
-	OnConflictPolicies     *SubscriptionChangeConflictPolicies `json:"on_conflict_policies,omitzero"`
-	ProrationBehavior      ProrationBehavior                   `json:"proration_behavior"`
-	TargetPlanID           string                              `json:"target_plan_id"`
+	BillingPeriodBehaviour *BillingPeriodBehaviour           `json:"billing_period_behaviour,omitzero"`
+	BillingPeriodConfig    *BillingPeriodConfig              `json:"billing_period_config,omitzero"`
+	ChangeAt               *ScheduleType                     `json:"change_at,omitzero"`
+	EntityPolicies         *SubscriptionChangeEntityPolicies `json:"entity_policies,omitzero"`
+	IdempotencyKey         *string                           `json:"idempotency_key,omitzero"`
+	// IncludePriceIDs selects target plan prices to attach, with the same rules as subscription create.
+	// Omitted: those whose billing_period and billing_period_count both match the subscription, plus ONETIME.
+	// []: none. A list: only those IDs. A deferred change checks the list again when it takes effect and
+	// fails if a listed price has since ended.
+	IncludePriceIds    []string                            `json:"include_price_ids,omitzero"`
+	Metadata           map[string]string                   `json:"metadata,omitzero"`
+	OnConflictPolicies *SubscriptionChangeConflictPolicies `json:"on_conflict_policies,omitzero"`
+	ProrationBehavior  ProrationBehavior                   `json:"proration_behavior"`
+	TargetPlanID       string                              `json:"target_plan_id"`
 }
 
 func (s SubscriptionChangeV2Request) MarshalJSON() ([]byte, error) {
@@ -62,6 +67,13 @@ func (s *SubscriptionChangeV2Request) GetIdempotencyKey() *string {
 		return nil
 	}
 	return s.IdempotencyKey
+}
+
+func (s *SubscriptionChangeV2Request) GetIncludePriceIds() []string {
+	if s == nil {
+		return nil
+	}
+	return s.IncludePriceIds
 }
 
 func (s *SubscriptionChangeV2Request) GetMetadata() map[string]string {

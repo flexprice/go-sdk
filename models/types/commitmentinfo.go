@@ -7,8 +7,12 @@ import (
 )
 
 type CommitmentInfo struct {
+	// AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost.
+	AllocatedCommitmentCost *string `json:"allocated_commitment_cost,omitzero"`
 	// Amount is the commitment amount (v1), or computed_commitment_utilized_amount + computed_true_up_amount (v2).
 	Amount                           *string `json:"amount,omitzero"`
+	CommittedAmount                  *string `json:"committed_amount,omitzero"`
+	CommittedQuantity                *string `json:"committed_quantity,omitzero"`
 	ComputedCommitmentUtilizedAmount *string `json:"computed_commitment_utilized_amount,omitzero"`
 	// Usage units behind the computed amounts: usage a billing-terms commitment covers counts as utilized at no
 	// charge, and a quantity commitment's true-up counts its unused units.
@@ -22,9 +26,11 @@ type CommitmentInfo struct {
 	IsWindowed             *bool          `json:"is_windowed,omitzero"`
 	OverageFactor          *string        `json:"overage_factor,omitzero"`
 	// Only used for quantity-based commitments
-	Quantity      *string         `json:"quantity,omitzero"`
-	TrueUpEnabled *bool           `json:"true_up_enabled,omitzero"`
-	Type          *CommitmentType `json:"type,omitzero"`
+	Quantity       *string         `json:"quantity,omitzero"`
+	TrueUpEnabled  *bool           `json:"true_up_enabled,omitzero"`
+	Type           *CommitmentType `json:"type,omitzero"`
+	UnusedAmount   *string         `json:"unused_amount,omitzero"`
+	UnusedQuantity *string         `json:"unused_quantity,omitzero"`
 }
 
 func (c CommitmentInfo) MarshalJSON() ([]byte, error) {
@@ -38,11 +44,32 @@ func (c *CommitmentInfo) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+func (c *CommitmentInfo) GetAllocatedCommitmentCost() *string {
+	if c == nil {
+		return nil
+	}
+	return c.AllocatedCommitmentCost
+}
+
 func (c *CommitmentInfo) GetAmount() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Amount
+}
+
+func (c *CommitmentInfo) GetCommittedAmount() *string {
+	if c == nil {
+		return nil
+	}
+	return c.CommittedAmount
+}
+
+func (c *CommitmentInfo) GetCommittedQuantity() *string {
+	if c == nil {
+		return nil
+	}
+	return c.CommittedQuantity
 }
 
 func (c *CommitmentInfo) GetComputedCommitmentUtilizedAmount() *string {
@@ -127,4 +154,18 @@ func (c *CommitmentInfo) GetType() *CommitmentType {
 		return nil
 	}
 	return c.Type
+}
+
+func (c *CommitmentInfo) GetUnusedAmount() *string {
+	if c == nil {
+		return nil
+	}
+	return c.UnusedAmount
+}
+
+func (c *CommitmentInfo) GetUnusedQuantity() *string {
+	if c == nil {
+		return nil
+	}
+	return c.UnusedQuantity
 }

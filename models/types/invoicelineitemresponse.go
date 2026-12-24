@@ -32,7 +32,9 @@ type InvoiceLineItemResponse struct {
 	// invoice_level_discount is the discount amount in invoice currency applied to all line items on the invoice.
 	InvoiceLevelDiscount *string `json:"invoice_level_discount,omitzero"`
 	// line_item_discount is the discount amount in invoice currency applied directly to this line item.
-	LineItemDiscount *string           `json:"line_item_discount,omitzero"`
+	LineItemDiscount *string `json:"line_item_discount,omitzero"`
+	// line_item_ids are the line_items combined into this row; set only on combined rows of grouped_line_items
+	LineItemIds      []string          `json:"line_item_ids,omitzero"`
 	Metadata         map[string]string `json:"metadata,omitzero"`
 	MeterDisplayName *string           `json:"meter_display_name,omitzero"`
 	MeterID          *string           `json:"meter_id,omitzero"`
@@ -206,6 +208,13 @@ func (i *InvoiceLineItemResponse) GetLineItemDiscount() *string {
 		return nil
 	}
 	return i.LineItemDiscount
+}
+
+func (i *InvoiceLineItemResponse) GetLineItemIds() []string {
+	if i == nil {
+		return nil
+	}
+	return i.LineItemIds
 }
 
 func (i *InvoiceLineItemResponse) GetMetadata() map[string]string {

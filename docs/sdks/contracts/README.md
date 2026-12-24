@@ -9,6 +9,7 @@
 * [GetContract](#getcontract) - Get contract
 * [ActivateContract](#activatecontract) - Activate contract
 * [CompleteContractDraft](#completecontractdraft) - Complete draft contract
+* [GetContractDocument](#getcontractdocument) - Get contract document
 * [GetContractReview](#getcontractreview) - Get contract review
 * [SaveContractReviewStep](#savecontractreviewstep) - Save contract review step
 
@@ -309,6 +310,59 @@ func main() {
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
 | errors.ErrorResponse | 400, 404             | application/json     |
+| errors.ErrorResponse | 500                  | application/json     |
+| errors.APIError      | 4XX, 5XX             | \*/\*                |
+
+## GetContractDocument
+
+Use to open or download the file a contract was uploaded from, exactly as it was uploaded. Contracts that were not uploaded have none.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getContractDocument" method="get" path="/contracts/{id}/document" -->
+```go
+package main
+
+import(
+	"context"
+	flexprice "github.com/flexprice/go-sdk/v2"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := flexprice.New(
+        flexprice.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Contracts.GetContractDocument(ctx, "<id>")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.TwoHundredApplicationPdfResponseStream != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                             | Type                                                  | Required                                              | Description                                           |
+| ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| `ctx`                                                 | [context.Context](https://pkg.go.dev/context#Context) | :heavy_check_mark:                                    | The context to use for the request.                   |
+| `id`                                                  | `string`                                              | :heavy_check_mark:                                    | Contract ID                                           |
+| `opts`                                                | [][dtos.Option](../../models/dtos/option.md)          | :heavy_minus_sign:                                    | The options for this request.                         |
+
+### Response
+
+**[*dtos.GetContractDocumentResponse](../../models/dtos/getcontractdocumentresponse.md), error**
+
+### Errors
+
+| Error Type           | Status Code          | Content Type         |
+| -------------------- | -------------------- | -------------------- |
+| errors.ErrorResponse | 404                  | application/json     |
 | errors.ErrorResponse | 500                  | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 

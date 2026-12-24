@@ -4,11 +4,15 @@ package types
 
 import (
 	"github.com/flexprice/go-sdk/v2/internal/utils"
+	"time"
 )
 
 type SubscriptionModifyResponse struct {
 	ChangedResources *ChangedResources        `json:"changed_resources,omitzero"`
 	CheckoutSession  *CheckoutSessionResponse `json:"checkout_session,omitzero"`
+	IsScheduled      *bool                    `json:"is_scheduled,omitzero"`
+	ScheduleID       *string                  `json:"schedule_id,omitzero"`
+	ScheduledAt      *time.Time               `json:"scheduled_at,omitzero"`
 	Subscription     *SubscriptionResponse    `json:"subscription,omitzero"`
 }
 
@@ -35,6 +39,27 @@ func (s *SubscriptionModifyResponse) GetCheckoutSession() *CheckoutSessionRespon
 		return nil
 	}
 	return s.CheckoutSession
+}
+
+func (s *SubscriptionModifyResponse) GetIsScheduled() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.IsScheduled
+}
+
+func (s *SubscriptionModifyResponse) GetScheduleID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ScheduleID
+}
+
+func (s *SubscriptionModifyResponse) GetScheduledAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.ScheduledAt
 }
 
 func (s *SubscriptionModifyResponse) GetSubscription() *SubscriptionResponse {

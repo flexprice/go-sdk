@@ -7,9 +7,10 @@ import (
 )
 
 type SuggestionInvoiceCandidate struct {
-	Amount        *string `json:"amount,omitzero"`
-	InvoiceID     *string `json:"invoice_id,omitzero"`
-	InvoiceNumber *string `json:"invoice_number,omitzero"`
+	Amount          *string `json:"amount,omitzero"`
+	AmountRemaining *string `json:"amount_remaining,omitzero"`
+	InvoiceID       *string `json:"invoice_id,omitzero"`
+	InvoiceNumber   *string `json:"invoice_number,omitzero"`
 }
 
 func (s SuggestionInvoiceCandidate) MarshalJSON() ([]byte, error) {
@@ -28,6 +29,13 @@ func (s *SuggestionInvoiceCandidate) GetAmount() *string {
 		return nil
 	}
 	return s.Amount
+}
+
+func (s *SuggestionInvoiceCandidate) GetAmountRemaining() *string {
+	if s == nil {
+		return nil
+	}
+	return s.AmountRemaining
 }
 
 func (s *SuggestionInvoiceCandidate) GetInvoiceID() *string {

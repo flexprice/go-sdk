@@ -7,7 +7,7 @@ import (
 )
 
 type WaterfallRequest struct {
-	// report date: pending and scheduled split here; defaults to now
+	// report date: months ended by it get balances, and a range ended by it is forecast at it; defaults to now
 	AsOf        *string  `json:"as_of,omitzero"`
 	ContractIds []string `json:"contract_ids,omitzero"`
 	// defaults to the currency with the most entries

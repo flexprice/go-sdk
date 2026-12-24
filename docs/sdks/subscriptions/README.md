@@ -22,10 +22,10 @@
 * [ActivateSubscription](#activatesubscription) - Activate draft subscription
 * [GetSubscriptionAddonAssociations](#getsubscriptionaddonassociations) - Get active addon associations
 * [CancelSubscription](#cancelsubscription) - Cancel subscription
-* [ExecuteSubscriptionChange](#executesubscriptionchange) - Execute subscription plan change
-* [PreviewSubscriptionChange](#previewsubscriptionchange) - Preview subscription plan change
-* [ExecuteSubscriptionPlanChangeV2](#executesubscriptionplanchangev2) - Execute a plan change (v2, swap in place)
-* [PreviewSubscriptionPlanChangeV2](#previewsubscriptionplanchangev2) - Preview a plan change (v2, swap in place)
+* [~~ExecuteSubscriptionChange~~](#executesubscriptionchange) - Execute subscription plan change :warning: **Deprecated**
+* [~~PreviewSubscriptionChange~~](#previewsubscriptionchange) - Preview subscription plan change :warning: **Deprecated**
+* [ExecuteSubscriptionPlanChangeV2](#executesubscriptionplanchangev2) - Execute a plan change
+* [PreviewSubscriptionPlanChangeV2](#previewsubscriptionplanchangev2) - Preview a plan change
 * [GetSubscriptionEntitlements](#getsubscriptionentitlements) - Get subscription entitlements
 * [GetSubscriptionUpcomingGrants](#getsubscriptionupcominggrants) - Get upcoming credit grant applications
 * [CreateSubscriptionLineItem](#createsubscriptionlineitem) - Create subscription line item
@@ -1029,9 +1029,12 @@ func main() {
 | errors.ErrorResponse | 500                  | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
-## ExecuteSubscriptionChange
+## ~~ExecuteSubscriptionChange~~
 
+Deprecated: use POST /subscriptions/{id}/change/v2/execute, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
 Use when applying a plan change (e.g. upgrade or downgrade). Executes proration and generates invoice or credit as needed.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -1090,9 +1093,12 @@ func main() {
 | errors.ErrorResponse | 500                  | application/json     |
 | errors.APIError      | 4XX, 5XX             | \*/\*                |
 
-## PreviewSubscriptionChange
+## ~~PreviewSubscriptionChange~~
 
+Deprecated: use POST /subscriptions/{id}/change/v2/preview, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
 Use when showing a customer the cost of a plan change before they confirm (e.g. upgrade/downgrade preview with proration).
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -1522,7 +1528,7 @@ func main() {
     )
 
     res, err := s.Subscriptions.PreviewSubscriptionModify(ctx, "<id>", types.ExecuteSubscriptionModifyRequest{
-        Type: types.SubscriptionModifyTypeAddon,
+        Type: types.SubscriptionModifyTypeLineItemChange,
     })
     if err != nil {
         log.Fatal(err)

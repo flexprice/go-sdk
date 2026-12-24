@@ -7,7 +7,8 @@ import (
 )
 
 type ConfigurationDetails struct {
-	PlanChange *PlanChangeScheduleDetails `json:"plan_change,omitzero"`
+	MarkupChange *SubModifyMarkupParams     `json:"markup_change,omitzero"`
+	PlanChange   *PlanChangeScheduleDetails `json:"plan_change,omitzero"`
 }
 
 func (c ConfigurationDetails) MarshalJSON() ([]byte, error) {
@@ -19,6 +20,13 @@ func (c *ConfigurationDetails) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (c *ConfigurationDetails) GetMarkupChange() *SubModifyMarkupParams {
+	if c == nil {
+		return nil
+	}
+	return c.MarkupChange
 }
 
 func (c *ConfigurationDetails) GetPlanChange() *PlanChangeScheduleDetails {

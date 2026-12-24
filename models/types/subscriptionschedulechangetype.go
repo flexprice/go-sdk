@@ -5,6 +5,7 @@ package types
 type SubscriptionScheduleChangeType string
 
 const (
+	SubscriptionScheduleChangeTypeMarkupChange SubscriptionScheduleChangeType = "markup_change"
 	SubscriptionScheduleChangeTypePlanChange   SubscriptionScheduleChangeType = "plan_change"
 	SubscriptionScheduleChangeTypeCancellation SubscriptionScheduleChangeType = "cancellation"
 )
@@ -17,7 +18,7 @@ func (e SubscriptionScheduleChangeType) ToPointer() *SubscriptionScheduleChangeT
 func (e *SubscriptionScheduleChangeType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "plan_change", "cancellation":
+		case "markup_change", "plan_change", "cancellation":
 			return true
 		}
 	}

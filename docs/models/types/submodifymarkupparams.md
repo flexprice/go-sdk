@@ -1,0 +1,10 @@
+# SubModifyMarkupParams
+
+
+## Fields
+
+| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `Action`                                                                                     | [types.SubModifyMarkupAction](../../models/types/submodifymarkupaction.md)                   | :heavy_check_mark:                                                                           | N/A                                                                                          |
+| `ChangeAt`                                                                                   | [*types.ScheduleType](../../models/types/scheduletype.md)                                    | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+| `MarkupPercent`                                                                              | `*string`                                                                                    | :heavy_minus_sign:                                                                           | Required for the set action. Greater than 0 and at most 1000, with at most 2 decimal places. |

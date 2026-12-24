@@ -18,6 +18,7 @@ const (
 	SubscriptionModifyTypeTax              SubscriptionModifyType = "tax"
 	SubscriptionModifyTypeAddon            SubscriptionModifyType = "addon"
 	SubscriptionModifyTypeLineItemChange   SubscriptionModifyType = "line_item_change"
+	SubscriptionModifyTypeMarkup           SubscriptionModifyType = "markup"
 )
 
 func (e SubscriptionModifyType) ToPointer() *SubscriptionModifyType {
@@ -44,6 +45,8 @@ func (e *SubscriptionModifyType) UnmarshalJSON(data []byte) error {
 	case "addon":
 		fallthrough
 	case "line_item_change":
+		fallthrough
+	case "markup":
 		*e = SubscriptionModifyType(v)
 		return nil
 	default:

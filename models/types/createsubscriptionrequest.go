@@ -92,15 +92,10 @@ type CreateSubscriptionRequest struct {
 	// non-overlapping window. Rejected when nothing needs converting or the pair has no tenant rate.
 	FxRates                []InlineFXRate `json:"fx_rates,omitzero"`
 	GatewayPaymentMethodID *string        `json:"gateway_payment_method_id,omitzero"`
-	// IncludePriceIDs selects which plan prices to attach. Nil/omitted attaches matching-cadence
-	// prices plus ONETIME; [] attaches none (LineItems extras still apply); a non-empty list
-	// attaches only those IDs. Each listed ID must belong to the plan, match the subscription
-	// currency, and have a cadence that equals or strictly divides the subscription cadence.
-	// Pointer-slice distinguishes nil from [].
-	// NOTE: no `dive,required` on this tag — swaggo misinterprets `required`
-	// inside `dive` as marking the whole field required, which then shows up
-	// in the OpenAPI schema and breaks callers that omit the field. Per-element
-	// non-emptiness is enforced explicitly in Validate() below.
+	// IncludePriceIDs selects plan prices to attach. Omitted: those whose billing_period and billing_period_count
+	// both match the subscription, plus ONETIME. []: none; line_items still apply. A list: only those IDs, each
+	// from the plan, in the subscription currency, on a cadence that equals, divides or is a whole multiple of
+	// the subscription's. No `dive,required` tag: swaggo would mark the whole field required.
 	IncludePriceIds []string                       `json:"include_price_ids,omitzero"`
 	Inheritance     *SubscriptionInheritanceConfig `json:"inheritance,omitzero"`
 	// Deprecated: use POST /commitments instead.
@@ -111,7 +106,10 @@ type CreateSubscriptionRequest struct {
 	// LineItems are extra (non-plan) line items added at creation.
 	LineItems []CreateSubscriptionLineItemRequest `json:"line_items,omitzero"`
 	LookupKey *string                             `json:"lookup_key,omitzero"`
-	Metadata  map[string]string                   `json:"metadata,omitzero"`
+	// MarkupPercent raises every usage price from the plan by this percentage for this subscription.
+	// Greater than 0 and at most 1000, with at most 2 decimal places. Cannot be used with phases.
+	MarkupPercent *string           `json:"markup_percent,omitzero"`
+	Metadata      map[string]string `json:"metadata,omitzero"`
 	// Deprecated: use POST /commitments instead.
 	OverageFactor        *string                      `json:"overage_factor,omitzero"`
 	OverrideEntitlements []OverrideEntitlementRequest `json:"override_entitlements,omitzero"`
@@ -126,6 +124,7 @@ type CreateSubscriptionRequest struct {
 	PaymentTermsType  *PaymentTermsType                `json:"payment_terms_type,omitzero"`
 	Phases            []SubscriptionPhaseCreateRequest `json:"phases,omitzero"`
 	PlanID            string                           `json:"plan_id"`
+	PricingMode       *SubscriptionPricingMode         `json:"pricing_mode,omitzero"`
 	ProrationBehavior *ProrationBehavior               `json:"proration_behavior,omitzero"`
 	Settings          *SettingsOverride                `json:"settings,omitzero"`
 	StartDate         *time.Time                       `json:"start_date,omitzero"`
@@ -341,6 +340,13 @@ func (c *CreateSubscriptionRequest) GetLookupKey() *string {
 	return c.LookupKey
 }
 
+func (c *CreateSubscriptionRequest) GetMarkupPercent() *string {
+	if c == nil {
+		return nil
+	}
+	return c.MarkupPercent
+}
+
 func (c *CreateSubscriptionRequest) GetMetadata() map[string]string {
 	if c == nil {
 		return nil
@@ -409,6 +415,13 @@ func (c *CreateSubscriptionRequest) GetPlanID() string {
 		return ""
 	}
 	return c.PlanID
+}
+
+func (c *CreateSubscriptionRequest) GetPricingMode() *SubscriptionPricingMode {
+	if c == nil {
+		return nil
+	}
+	return c.PricingMode
 }
 
 func (c *CreateSubscriptionRequest) GetProrationBehavior() *ProrationBehavior {

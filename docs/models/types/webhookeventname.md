@@ -39,6 +39,8 @@ custom := types.WebhookEventName("custom_value")
 | `WebhookEventNameCommitmentCreated`                           | commitment.created                                            |
 | `WebhookEventNameCommitmentUpdated`                           | commitment.updated                                            |
 | `WebhookEventNameCommitmentTerminated`                        | commitment.terminated                                         |
+| `WebhookEventNameWorkflowRunCompleted`                        | workflow_run.completed                                        |
+| `WebhookEventNameWorkflowRunFailed`                           | workflow_run.failed                                           |
 | `WebhookEventNameBillingTermsCreated`                         | billing_terms.created                                         |
 | `WebhookEventNameBillingTermsUpdated`                         | billing_terms.updated                                         |
 | `WebhookEventNameBillingInstalmentCreated`                    | billing_instalment.created                                    |
@@ -98,3 +100,10 @@ custom := types.WebhookEventName("custom_value")
 | `WebhookEventNameMandateSetupAttemptFailed`                   | mandate.setup_attempt_failed                                  |
 | `WebhookEventNameMandateSetupExpired`                         | mandate.setup_expired                                         |
 | `WebhookEventNameEventRejected`                               | event.rejected                                                |
+| `WebhookEventNameMarketplaceUsageReportFailed`                | marketplace.usage_report.failed                               |
+| `WebhookEventNameMarketplaceUsageReportSucceeded`             | marketplace.usage_report.succeeded                            |
+| `WebhookEventNameMarketplaceConnectionAuthFailed`             | marketplace.connection.auth_failed                            |
+| `WebhookEventNameMarketplaceUsageFlushCompleted`              | marketplace.usage_flush.completed                             |
+| `WebhookEventNameMarketplaceUsageFlushFailed`                 | marketplace.usage_flush.failed                                |
+| `WebhookEventNamePriceSyncCompleted`                          | price_sync.completed                                          |
+| `WebhookEventNamePriceProductChanged`                         | price.product_changed                                         |

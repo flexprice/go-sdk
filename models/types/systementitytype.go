@@ -8,6 +8,7 @@ const (
 	SystemEntityTypeFeature           SystemEntityType = "feature"
 	SystemEntityTypeCustomer          SystemEntityType = "customer"
 	SystemEntityTypePlan              SystemEntityType = "plan"
+	SystemEntityTypeAddon             SystemEntityType = "addon"
 	SystemEntityTypeSubscription      SystemEntityType = "subscription"
 	SystemEntityTypeInvoice           SystemEntityType = "invoice"
 	SystemEntityTypePayment           SystemEntityType = "payment"
@@ -24,6 +25,7 @@ const (
 	SystemEntityTypeCommitment        SystemEntityType = "commitment"
 	SystemEntityTypeBillingTerm       SystemEntityType = "billing_term"
 	SystemEntityTypeBillingInstalment SystemEntityType = "billing_instalment"
+	SystemEntityTypeWorkflowRun       SystemEntityType = "workflow_run"
 )
 
 func (e SystemEntityType) ToPointer() *SystemEntityType {
@@ -34,7 +36,7 @@ func (e SystemEntityType) ToPointer() *SystemEntityType {
 func (e *SystemEntityType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "feature", "customer", "plan", "subscription", "invoice", "payment", "credit_note", "refund", "bank_transaction", "alias", "wallet", "entitlement", "checkout_session", "payment_method", "price", "event", "commitment", "billing_term", "billing_instalment":
+		case "feature", "customer", "plan", "addon", "subscription", "invoice", "payment", "credit_note", "refund", "bank_transaction", "alias", "wallet", "entitlement", "checkout_session", "payment_method", "price", "event", "commitment", "billing_term", "billing_instalment", "workflow_run":
 			return true
 		}
 	}

@@ -4641,7 +4641,10 @@ func (s *Subscriptions) CancelSubscription(ctx context.Context, id string, body 
 }
 
 // ExecuteSubscriptionChange - Execute subscription plan change
+// Deprecated: use POST /subscriptions/{id}/change/v2/execute, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
 // Use when applying a plan change (e.g. upgrade or downgrade). Executes proration and generates invoice or credit as needed.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Subscriptions) ExecuteSubscriptionChange(ctx context.Context, id string, body types.SubscriptionChangeRequest, opts ...dtos.Option) (*dtos.ExecuteSubscriptionChangeResponse, error) {
 	request := dtos.ExecuteSubscriptionChangeRequest{
 		ID:   id,
@@ -4911,7 +4914,10 @@ func (s *Subscriptions) ExecuteSubscriptionChange(ctx context.Context, id string
 }
 
 // PreviewSubscriptionChange - Preview subscription plan change
+// Deprecated: use POST /subscriptions/{id}/change/v2/preview, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
 // Use when showing a customer the cost of a plan change before they confirm (e.g. upgrade/downgrade preview with proration).
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Subscriptions) PreviewSubscriptionChange(ctx context.Context, id string, body types.SubscriptionChangeRequest, opts ...dtos.Option) (*dtos.PreviewSubscriptionChangeResponse, error) {
 	request := dtos.PreviewSubscriptionChangeRequest{
 		ID:   id,
@@ -5180,7 +5186,7 @@ func (s *Subscriptions) PreviewSubscriptionChange(ctx context.Context, id string
 
 }
 
-// ExecuteSubscriptionPlanChangeV2 - Execute a plan change (v2, swap in place)
+// ExecuteSubscriptionPlanChangeV2 - Execute a plan change
 // Change a subscription's plan in place. Subscription id, billing anchor and period bounds are preserved; line items are sliced and settled in one transaction.
 //
 // change_at controls timing. Omitted or 'immediate' applies the change now. 'end_of_period' records a pending schedule that executes at the subscription's current period end: the response returns is_scheduled, schedule_id and scheduled_at instead of a completed change, and nothing is swapped or billed until the boundary.
@@ -5458,7 +5464,7 @@ func (s *Subscriptions) ExecuteSubscriptionPlanChangeV2(ctx context.Context, id 
 
 }
 
-// PreviewSubscriptionPlanChangeV2 - Preview a plan change (v2, swap in place)
+// PreviewSubscriptionPlanChangeV2 - Preview a plan change
 // Preview a subscription plan change without writing. Swap-in-place: subscription id, billing anchor and period bounds are preserved.
 func (s *Subscriptions) PreviewSubscriptionPlanChangeV2(ctx context.Context, id string, body types.SubscriptionChangeV2Request, opts ...dtos.Option) (*dtos.PreviewSubscriptionPlanChangeV2Response, error) {
 	request := dtos.PreviewSubscriptionPlanChangeV2Request{

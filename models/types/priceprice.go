@@ -52,6 +52,10 @@ type PricePrice struct {
 	MeterID *string `json:"meter_id,omitzero"`
 	// MinQuantity is the minimum quantity of the price
 	MinQuantity optionalnullable.OptionalNullable[string] `json:"min_quantity,omitzero"`
+	// OverriddenPriceID is the plan or add-on price version this subscription price's amounts are computed
+	// from. Set only when override_source is MARKUP.
+	OverriddenPriceID *string              `json:"overridden_price_id,omitzero"`
+	OverrideSource    *PriceOverrideSource `json:"override_source,omitzero"`
 	// ParentPriceID references the root price (always set for price lineage tracking)
 	ParentPriceID *string `json:"parent_price_id,omitzero"`
 	// PriceUnit is the code of the price unit (e.g., 'btc', 'eth')
@@ -268,6 +272,20 @@ func (p *PricePrice) GetMinQuantity() optionalnullable.OptionalNullable[string] 
 		return nil
 	}
 	return p.MinQuantity
+}
+
+func (p *PricePrice) GetOverriddenPriceID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.OverriddenPriceID
+}
+
+func (p *PricePrice) GetOverrideSource() *PriceOverrideSource {
+	if p == nil {
+		return nil
+	}
+	return p.OverrideSource
 }
 
 func (p *PricePrice) GetParentPriceID() *string {

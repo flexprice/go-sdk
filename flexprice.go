@@ -106,6 +106,9 @@ type Flexprice struct {
 	UsageRecords           *UsageRecords
 	Users                  *Users
 	Wallets                *Wallets
+	Workflow               *Workflow
+	WorkflowActions        *WorkflowActions
+	WorkflowRuns           *WorkflowRuns
 	Workflows              *Workflows
 
 	sdkConfiguration config.SDKConfiguration
@@ -183,10 +186,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Flexprice {
 	sdk := &Flexprice{
-		SDKVersion: "2.1.60",
+		SDKVersion: "2.1.61",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 2.1.60 2.948.4 1.0 github.com/flexprice/go-sdk/v2",
-			SDKVersion:        "2.1.60",
+			UserAgent:         "speakeasy-sdk/go 2.1.61 2.948.4 1.0 github.com/flexprice/go-sdk/v2",
+			SDKVersion:        "2.1.61",
 			GenVersion:        "2.948.4",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
@@ -253,6 +256,9 @@ func New(opts ...SDKOption) *Flexprice {
 	sdk.UsageRecords = newUsageRecords(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Users = newUsers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Wallets = newWallets(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Workflow = newWorkflow(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.WorkflowActions = newWorkflowActions(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.WorkflowRuns = newWorkflowRuns(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Workflows = newWorkflows(sdk, sdk.sdkConfiguration, sdk.hooks)
 
 	return sdk

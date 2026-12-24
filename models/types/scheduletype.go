@@ -2,11 +2,6 @@
 
 package types
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type ScheduleType string
 
 const (
@@ -17,18 +12,14 @@ const (
 func (e ScheduleType) ToPointer() *ScheduleType {
 	return &e
 }
-func (e *ScheduleType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ScheduleType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "immediate", "end_of_period":
+			return true
+		}
 	}
-	switch v {
-	case "immediate":
-		fallthrough
-	case "end_of_period":
-		*e = ScheduleType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ScheduleType: %v", v)
-	}
+	return false
 }

@@ -14,6 +14,7 @@ type ExecuteSubscriptionModifyRequest struct {
 	GroupedInvoicingParams *SubModifyGroupedInvoicingParams `json:"grouped_invoicing_params,omitzero"`
 	InheritanceParams      *SubModifyInheritanceRequest     `json:"inheritance_params,omitzero"`
 	LineItemChangeParams   *SubModifyLineItemChangeRequest  `json:"line_item_change_params,omitzero"`
+	MarkupParams           *SubModifyMarkupParams           `json:"markup_params,omitzero"`
 	QuantityChangeParams   *SubModifyQuantityChangeRequest  `json:"quantity_change_params,omitzero"`
 	TaxParams              *SubModifyTaxParams              `json:"tax_params,omitzero"`
 	TrialEndParams         *SubModifyTrialEndRequest        `json:"trial_end_params,omitzero"`
@@ -78,6 +79,13 @@ func (e *ExecuteSubscriptionModifyRequest) GetLineItemChangeParams() *SubModifyL
 		return nil
 	}
 	return e.LineItemChangeParams
+}
+
+func (e *ExecuteSubscriptionModifyRequest) GetMarkupParams() *SubModifyMarkupParams {
+	if e == nil {
+		return nil
+	}
+	return e.MarkupParams
 }
 
 func (e *ExecuteSubscriptionModifyRequest) GetQuantityChangeParams() *SubModifyQuantityChangeRequest {

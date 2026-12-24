@@ -22,6 +22,9 @@ type AcceptHeaderEnum string
 
 const (
 	AcceptHeaderEnumApplicationJson      AcceptHeaderEnum = "application/json"
+	AcceptHeaderEnumApplicationPdf       AcceptHeaderEnum = "application/pdf"
+	AcceptHeaderEnumImageJpeg            AcceptHeaderEnum = "image/jpeg"
+	AcceptHeaderEnumImagePng             AcceptHeaderEnum = "image/png"
 	AcceptHeaderEnumWildcardRootWildcard AcceptHeaderEnum = "*/*"
 )
 

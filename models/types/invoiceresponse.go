@@ -47,6 +47,11 @@ type InvoiceResponse struct {
 	// finalized_at is the timestamp when this invoice was finalized and made ready for payment
 	FinalizedAt  *time.Time    `json:"finalized_at,omitzero"`
 	FxConversion *FxConversion `json:"fx_conversion,omitzero"`
+	// grouped_line_items is what to show a customer: line_items with one row per usage meter or fixed charge,
+	// however many prices or charge periods it was billed over. A combined row lists its sources in line_item_ids,
+	// has no price_id when they were not all billed at one rate, and reuses the id of its latest source. Omitted
+	// when nothing combines; show line_items then. Edits and credit notes always work on line_items.
+	GroupedLineItems []InvoiceLineItemResponse `json:"grouped_line_items,omitzero"`
 	// hosted_invoice_url is the page where the customer can view, download and pay this invoice
 	HostedInvoiceURL *string `json:"hosted_invoice_url,omitzero"`
 	// id is the unique identifier for this invoice
@@ -281,6 +286,13 @@ func (i *InvoiceResponse) GetFxConversion() *FxConversion {
 		return nil
 	}
 	return i.FxConversion
+}
+
+func (i *InvoiceResponse) GetGroupedLineItems() []InvoiceLineItemResponse {
+	if i == nil {
+		return nil
+	}
+	return i.GroupedLineItems
 }
 
 func (i *InvoiceResponse) GetHostedInvoiceURL() *string {

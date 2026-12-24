@@ -7,6 +7,8 @@ import (
 )
 
 type UsageAnalyticPoint struct {
+	// AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost.
+	AllocatedCommitmentCost *string `json:"allocated_commitment_cost,omitzero"`
 	// Buckets lists every commitment bucket this (possibly rolled-up) window
 	// overlaps — only populated when BreakdownBucket=true and the line item has
 	// CommitmentTimeBuckets. A coarse window can overlap more than one bucket, and
@@ -14,7 +16,9 @@ type UsageAnalyticPoint struct {
 	// It is an informational HINT only: the point's single cost/computed_* totals
 	// mix all overlapped buckets and out-of-bucket time and CANNOT be split per
 	// bucket — read bucket_summaries for exact per-bucket cost.
-	Buckets []PointBucket `json:"buckets,omitzero"`
+	Buckets           []PointBucket `json:"buckets,omitzero"`
+	CommittedAmount   *string       `json:"committed_amount,omitzero"`
+	CommittedQuantity *string       `json:"committed_quantity,omitzero"`
 	// Commitment breakdown (only populated for windowed commitments)
 	ComputedCommitmentUtilizedAmount *string `json:"computed_commitment_utilized_amount,omitzero"`
 	// Usage units behind the commitment breakdown, for v2 commitments
@@ -27,10 +31,12 @@ type UsageAnalyticPoint struct {
 	Cost     *string `json:"cost,omitzero"`
 	Discount *string `json:"discount,omitzero"`
 	// Number of events in this time window
-	EventCount *int64  `json:"event_count,omitzero"`
-	Subtotal   *string `json:"subtotal,omitzero"`
-	Timestamp  *string `json:"timestamp,omitzero"`
-	Usage      *string `json:"usage,omitzero"`
+	EventCount     *int64  `json:"event_count,omitzero"`
+	Subtotal       *string `json:"subtotal,omitzero"`
+	Timestamp      *string `json:"timestamp,omitzero"`
+	UnusedAmount   *string `json:"unused_amount,omitzero"`
+	UnusedQuantity *string `json:"unused_quantity,omitzero"`
+	Usage          *string `json:"usage,omitzero"`
 }
 
 func (u UsageAnalyticPoint) MarshalJSON() ([]byte, error) {
@@ -44,11 +50,32 @@ func (u *UsageAnalyticPoint) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+func (u *UsageAnalyticPoint) GetAllocatedCommitmentCost() *string {
+	if u == nil {
+		return nil
+	}
+	return u.AllocatedCommitmentCost
+}
+
 func (u *UsageAnalyticPoint) GetBuckets() []PointBucket {
 	if u == nil {
 		return nil
 	}
 	return u.Buckets
+}
+
+func (u *UsageAnalyticPoint) GetCommittedAmount() *string {
+	if u == nil {
+		return nil
+	}
+	return u.CommittedAmount
+}
+
+func (u *UsageAnalyticPoint) GetCommittedQuantity() *string {
+	if u == nil {
+		return nil
+	}
+	return u.CommittedQuantity
 }
 
 func (u *UsageAnalyticPoint) GetComputedCommitmentUtilizedAmount() *string {
@@ -126,6 +153,20 @@ func (u *UsageAnalyticPoint) GetTimestamp() *string {
 		return nil
 	}
 	return u.Timestamp
+}
+
+func (u *UsageAnalyticPoint) GetUnusedAmount() *string {
+	if u == nil {
+		return nil
+	}
+	return u.UnusedAmount
+}
+
+func (u *UsageAnalyticPoint) GetUnusedQuantity() *string {
+	if u == nil {
+		return nil
+	}
+	return u.UnusedQuantity
 }
 
 func (u *UsageAnalyticPoint) GetUsage() *string {
